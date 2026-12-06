@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Founder Radar
 
-## Getting Started
+Internal tool for Side Stage Ventures. It spots founders leaving top Australian scale-ups and recommends the next action. **All data is SAMPLE DATA. Every founder is fictional.**
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # first time only
+npm run dev     # then open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| File | What it does |
+|---|---|
+| `src/data/founders.json` | The founders. Edit this to add or change people. |
+| `src/lib/scoring.ts` | Priority score and recommended-action rules |
+| `src/lib/store.ts` | Saves notes and pipeline moves in your browser (localStorage) |
+| `src/app/page.tsx` | Radar feed (home) |
+| `src/app/founder/[id]/page.tsx` | Founder profile |
+| `src/app/pipeline/page.tsx` | Pipeline board |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scoring
 
-## Learn More
+Score = stage + recency + tenure + warm path (max 100)
 
-To learn more about Next.js, take a look at the following resources:
+- **Stage** (the most advanced signal): hiring 85, waitlist 70, domain 50, exploring 45, raised 35, left 25
+- **Recency** (the newest signal): +10 if under 14 days, +6 under 30 days, +3 under 90 days
+- **Tenure:** +8 for 5+ years, +5 for 3+ years
+- **Warm path:** +5
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+"Days ago" is measured from the `asOf` date in `founders.json`.
