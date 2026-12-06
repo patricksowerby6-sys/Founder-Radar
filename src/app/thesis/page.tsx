@@ -40,10 +40,9 @@ export default function ThesisPage() {
       <div>
         <Eyebrow>Where great founders come from</Eyebrow>
         <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Thesis</h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
-          Outlier founders aren&apos;t spread evenly. Some backgrounds give people an unfair head start. These are the
-          three groups we think are worth watching, why, and where we think we&apos;re wrong. Each one says honestly how
-          much real data we have for it today. This intro build keeps the data deliberately small and simple.
+        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
+          Three groups of people we think make great founders: why, where we could be wrong, and how much real data we
+          have on each.
         </p>
       </div>
 

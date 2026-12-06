@@ -25,7 +25,7 @@ export default function CompaniesPage() {
             Registered {formatDate(window.from)} – {formatDate(window.to)}
           </Eyebrow>
           <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">New companies</h1>
-          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-stone-500">
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
             Every Australian company registered in the last {window.days} days whose name suggests tech. A new company
             is often the first public sign that someone has started something.
           </p>
@@ -57,8 +57,7 @@ export default function CompaniesPage() {
             >
               {source.name}
             </a>
-            , which ASIC publishes weekly. Licensed {source.licence}. Refreshed with{" "}
-            <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[12px]">npm run import:asic</code>.
+            , which ASIC publishes weekly. Licensed {source.licence}.
           </p>
           <p>
             <span className="font-medium text-stone-900">Companies, not people. </span>

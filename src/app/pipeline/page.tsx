@@ -23,7 +23,7 @@ export default function PipelinePage() {
         <div>
           <Eyebrow>Deal flow</Eyebrow>
           <h1 className="mt-2 font-display text-5xl tracking-tight">Pipeline</h1>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-stone-500">
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
             Every founder from the Radar starts in Watching, highest score first. Move them along with the menu on each
             card. Your changes are saved in this browser only.
           </p>

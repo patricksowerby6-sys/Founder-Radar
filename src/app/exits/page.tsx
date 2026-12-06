@@ -46,21 +46,12 @@ export default function ExitsPage() {
       <div>
         <Eyebrow>Repeat founders, before they raise</Eyebrow>
         <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Exit Radar</h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
-          People who have sold a startup often start another once they&apos;re free of the buyer. This page tracks
-          Australian startup sales from 2021 to 2025 and estimates when each founder is likely free. Low-profile sales
-          come first: those are the founders fewer funds are watching.
-        </p>
-        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-stone-500">
-          This is where the{" "}
-          <Link href="/thesis#repeat-founder" className={link}>
-            repeat-founder
-          </Link>{" "}
-          part of our thesis comes from. This page shows the deals. The{" "}
+        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
+          Australian startup sales from 2021 to 2025, and when each founder is likely free to start again. The{" "}
           <Link href="/" className={link}>
             Radar
           </Link>{" "}
-          ranks every founder named here by who to talk to first.
+          ranks them by who to meet first.
         </p>
       </div>
 
@@ -75,24 +66,23 @@ export default function ExitsPage() {
 
       <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6 text-[14px] leading-relaxed text-stone-700">
         <Eyebrow>How this works</Eyebrow>
-        <div className="mt-3 grid gap-4 sm:grid-cols-3">
-          <p>
-            <span className="font-medium text-stone-900">Facts, with sources. </span>
-            Each deal comes from public news coverage. We store the facts in our own words and link the article. Only
-            people named in that coverage are listed.
-          </p>
-          <p>
-            <span className="font-medium text-stone-900">Free dates are estimates. </span>
-            If coverage states an earn-out, we use its length. None of these did, so we assume founders stay{" "}
-            {DEFAULT_STAY_MONTHS.early}–{DEFAULT_STAY_MONTHS.late} months after the sale. If coverage says a founder
-            left at the deal, they count as free from that date.
-          </p>
-          <p>
-            <span className="font-medium text-stone-900">High or low profile. </span>
-            High profile means a deal over ${HEADLINE_DEAL_M}M or national press in our sources. Everything else is
-            low profile. Estimates as at {formatDate(AS_OF)}.
-          </p>
-        </div>
+        <dl className="mt-3 grid gap-4 sm:grid-cols-3">
+          <div>
+            <dt className="font-medium text-stone-900">Facts, with sources</dt>
+            <dd className="mt-1">Only people named in the news. Every deal links to its article.</dd>
+          </div>
+          <div>
+            <dt className="font-medium text-stone-900">Free dates are estimates</dt>
+            <dd className="mt-1">
+              No deal stated an earn-out, so we assume founders stay {DEFAULT_STAY_MONTHS.early}–
+              {DEFAULT_STAY_MONTHS.late} months. As of {formatDate(AS_OF)}.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-stone-900">High or low profile</dt>
+            <dd className="mt-1">High profile: over ${HEADLINE_DEAL_M}M or national press. Low-profile sales come first.</dd>
+          </div>
+        </dl>
       </section>
 
       {/* Timeline */}

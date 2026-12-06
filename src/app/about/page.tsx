@@ -45,7 +45,7 @@ export default function AboutPage() {
       <div>
         <Eyebrow>About this build</Eyebrow>
         <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Why I built this</h1>
-        <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-stone-600">
+        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
           A prototype for my application to Side Stage Ventures&apos; Investment Engineer role. It isn&apos;t affiliated
           with or endorsed by Side Stage.
         </p>
