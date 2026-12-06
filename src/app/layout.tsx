@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-12 pb-20 sm:px-10">{children}</main>
         <footer className="border-t border-stone-200/70">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-xs text-stone-400 sm:px-10">
-            <span>Side Stage Ventures · Internal</span>
+            <span>Prototype for a Side Stage Ventures application · Not affiliated</span>
             <span>Founders are fictional sample data. New companies are real, from ASIC (CC BY 3.0 AU).</span>
           </div>
         </footer>
