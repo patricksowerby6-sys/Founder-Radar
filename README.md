@@ -4,6 +4,8 @@ A prototype I built for my application to Side Stage Ventures' Investment Engine
 
 It finds people who sold an Australian startup, estimates when they're likely free to start again, and ranks who a seed fund should talk to first, explaining every score. **Everything in it is real data.** I chose a small real sample over a large made-up one.
 
+**This is an intro build with a deliberately limited dataset.** To keep it simple and every fact checkable, it uses 21 hand-checked startup sales from 2021–2025, the 39 founders named in their coverage, and one two-week window of new ASIC companies. It's a starting point, not the whole market. Scaling it up is the obvious next step.
+
 ## The pages
 
 - **Radar (home):** the 39 founders named in coverage of 21 Australian startup sales (2021–2025), ranked by who to talk to first. Each founder has a page with their score breakdown, sources, what to watch for, a pipeline stage and notes.

@@ -22,3 +22,15 @@ export function FreeRange({ window: w }: { window: FreeWindow }) {
     </span>
   );
 }
+
+// Says plainly that this first build runs on a small, hand-checked dataset.
+export function LimitedDataNote({ deals, founders }: { deals: number; founders: number }) {
+  return (
+    <p className="max-w-2xl rounded-xl border border-dashed border-stone-300 bg-white px-5 py-3.5 text-[13px] leading-relaxed text-stone-600">
+      <span className="font-medium text-stone-900">Intro build, limited dataset. </span>
+      To keep this first version simple and every fact checkable, it uses a small, hand-checked sample: {deals}{" "}
+      Australian startup sales from 2021 to 2025 and the {founders} founders named in their coverage, plus one two-week
+      window of new ASIC companies. It&apos;s a starting point, not the whole market.
+    </p>
+  );
+}

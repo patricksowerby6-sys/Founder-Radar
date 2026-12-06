@@ -43,7 +43,7 @@ export default function ThesisPage() {
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
           Outlier founders aren&apos;t spread evenly. Some backgrounds give people an unfair head start. These are the
           three groups we think are worth watching, why, and where we think we&apos;re wrong. Each one says honestly how
-          much real data we have for it today.
+          much real data we have for it today. This intro build keeps the data deliberately small and simple.
         </p>
       </div>
 

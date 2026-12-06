@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Badges";
-import { ExitTier, FreeRange } from "@/components/ExitBits";
+import { ExitTier, FreeRange, LimitedDataNote } from "@/components/ExitBits";
 import {
   DEFAULT_STAY_MONTHS,
   HEADLINE_DEAL_M,
@@ -167,10 +167,7 @@ export default function ExitsPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-[12px] text-stone-500">
-          Not a complete list: a starting set of {exits.length} deals from Startup Daily, SmartCompany, Business News
-          Australia and others.
-        </p>
+        <LimitedDataNote deals={exits.length} founders={founders.length} />
       </section>
     </div>
   );

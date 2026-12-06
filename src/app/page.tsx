@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
-import { ExitTier, FreeRange } from "@/components/ExitBits";
-import { formatMonth } from "@/lib/exits";
+import { ExitTier, FreeRange, LimitedDataNote } from "@/components/ExitBits";
+import { formatMonth, getExits } from "@/lib/exits";
 import { RADAR_WEIGHTS, getRadarFounders } from "@/lib/radar";
 import { AS_OF, formatDate } from "@/lib/dates";
 
@@ -76,6 +76,9 @@ export default function RadarPage() {
           score uses only facts from public news and an estimate of when they&apos;re free. Nothing about them is made
           up.
         </p>
+        <div className="mt-4">
+          <LimitedDataNote deals={getExits().length} founders={founders.length} />
+        </div>
       </div>
 
       <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6">
