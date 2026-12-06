@@ -1,154 +1,95 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Eyebrow } from "@/components/Badges";
-import { ExitTier, FreeRange, LimitedDataNote } from "@/components/ExitBits";
-import {
-  DEFAULT_STAY_MONTHS,
-  HEADLINE_DEAL_M,
-  type FounderRow,
-  formatMonth,
-  getExitFounders,
-  getExits,
-  quarterOf,
-} from "@/lib/exits";
+import { ExitTier, FreeRange } from "@/components/ExitBits";
+import { H2, PageTitle, a, tbl } from "@/components/ui";
+import { DEFAULT_STAY_MONTHS, type FounderRow, formatMonth, getExitFounders, getExits, quarterOf } from "@/lib/exits";
 import { slugify } from "@/lib/radar";
-import { formatDate, AS_OF } from "@/lib/dates";
 
-export const metadata: Metadata = { title: "Exit Radar · Founder Radar" };
+export const metadata: Metadata = { title: "Exits · Founder Radar" };
 
-const card = "rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card";
-const link = "text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent";
-
-// Exit Radar: founders who sold a startup in 2021–2025, and when they're likely
-// free to start again.
+// Exits: the startup sales behind the Radar, and when each founder is likely free.
 export default function ExitsPage() {
   const exits = getExits();
   const founders = getExitFounders();
 
-  const open = founders.filter((f) => f.window.status === "open");
-  const free = founders.filter((f) => f.window.status === "free");
-  const upcoming = founders.filter((f) => f.window.status === "upcoming");
-  const byQuarter = new Map<string, FounderRow[]>();
-  for (const f of [...upcoming].sort((a, b) => a.window.early.localeCompare(b.window.early))) {
-    const q = quarterOf(f.window.early);
-    byQuarter.set(q, [...(byQuarter.get(q) ?? []), f]);
-  }
-
-  const stats = [
-    { label: "Exits tracked (2021–2025)", value: exits.length },
-    { label: "Founders named in coverage", value: founders.length },
-    { label: "Likely free right now", value: open.length },
-    { label: "Low-profile sales", value: exits.filter((e) => e.tier === "Quiet").length },
+  const groups: { title: string; list: FounderRow[] }[] = [
+    { title: "Likely free now", list: founders.filter((f) => f.window.status === "open") },
   ];
+  const upcoming = founders
+    .filter((f) => f.window.status === "upcoming")
+    .sort((x, y) => x.window.early.localeCompare(y.window.early));
+  for (const f of upcoming) {
+    const title = `From ${quarterOf(f.window.early)}`;
+    const g = groups.find((x) => x.title === title);
+    if (g) g.list.push(f);
+    else groups.push({ title, list: [f] });
+  }
+  groups.push({ title: "Probably free already", list: founders.filter((f) => f.window.status === "free") });
 
   return (
-    <div className="space-y-12">
-      <div>
-        <Eyebrow>Repeat founders, before they raise</Eyebrow>
-        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Exit Radar</h1>
-        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
-          Australian startup sales from 2021 to 2025, and when each founder is likely free to start again. The{" "}
-          <Link href="/" className={link}>
-            Radar
-          </Link>{" "}
-          ranks them by who to meet first.
-        </p>
-      </div>
+    <div className="space-y-10">
+      <PageTitle title="Exits">
+        {exits.length} Australian startup sales, 2021–25, from public news. Founders usually stay with the buyer{" "}
+        {DEFAULT_STAY_MONTHS.early}–{DEFAULT_STAY_MONTHS.late} months, so free dates are estimates.
+      </PageTitle>
 
-      <div className="grid grid-cols-2 divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card sm:grid-cols-4 sm:divide-x">
-        {stats.map((s) => (
-          <div key={s.label} className="px-6 py-5">
-            <p className="font-display text-4xl tabular-nums">{s.value}</p>
-            <p className="mt-1 text-[13px] text-stone-500">{s.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6 text-[14px] leading-relaxed text-stone-700">
-        <Eyebrow>How this works</Eyebrow>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-3">
-          <div>
-            <dt className="font-medium text-stone-900">Facts, with sources</dt>
-            <dd className="mt-1">Only people named in the news. Every deal links to its article.</dd>
-          </div>
-          <div>
-            <dt className="font-medium text-stone-900">Free dates are estimates</dt>
-            <dd className="mt-1">
-              No deal stated an earn-out, so we assume founders stay {DEFAULT_STAY_MONTHS.early}–
-              {DEFAULT_STAY_MONTHS.late} months. As of {formatDate(AS_OF)}.
-            </dd>
-          </div>
-          <div>
-            <dt className="font-medium text-stone-900">High or low profile</dt>
-            <dd className="mt-1">High profile: over ${HEADLINE_DEAL_M}M or national press. Low-profile sales come first.</dd>
-          </div>
-        </dl>
-      </section>
-
-      {/* Timeline */}
-      <section className="space-y-5">
-        <div>
-          <Eyebrow>Timeline</Eyebrow>
-          <h2 className="mt-2 font-display text-3xl tracking-tight text-stone-900">When founders are likely free</h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <TimelineGroup
-            title="Likely free now"
-            hint="Inside the usual 2–3 years founders stay with a buyer. A good time to connect."
-            founders={open}
-            highlight
-          />
-          {[...byQuarter.entries()].map(([q, list]) => (
-            <TimelineGroup key={q} title={`Estimated from ${q}`} hint="Earliest estimated free date" founders={list} />
-          ))}
-          <TimelineGroup
-            title="Probably free already"
-            hint="Past the estimated stay, or left at the deal. May have started again."
-            founders={free}
-          />
-        </div>
-      </section>
-
-      {/* Table */}
-      <section className="space-y-5">
-        <div>
-          <Eyebrow>All exits</Eyebrow>
-          <h2 className="mt-2 font-display text-3xl tracking-tight text-stone-900">Low profile first</h2>
-        </div>
-        <div className="overflow-x-auto rounded-2xl border border-stone-200/80 bg-white shadow-card">
-          <table className="w-full min-w-[960px] text-left text-[13px]">
-            <thead className="border-b border-stone-200/80 text-[11px] tracking-[0.12em] text-stone-500 uppercase">
-              <tr>
-                {["Company", "Acquirer", "Announced", "Founders", "Type", "Likely free (est.)", "", "Source"].map(
-                  (h, i) => (
-                    <th key={i} className="px-4 py-3 font-medium">
-                      {h}
-                    </th>
-                  ),
+      <section>
+        <H2>When founders are likely free</H2>
+        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+          {groups
+            .filter((g) => g.list.length > 0)
+            .map((g) => (
+              <div key={g.title}>
+                <p className="text-xs text-stone-500">
+                  {g.title} · {g.list.length}
+                </p>
+                <NameList list={g.list.slice(0, 6)} />
+                {g.list.length > 6 && (
+                  <details>
+                    <summary className="cursor-pointer text-stone-500 hover:text-stone-900">
+                      {g.list.length - 6} more
+                    </summary>
+                    <NameList list={g.list.slice(6)} />
+                  </details>
                 )}
+              </div>
+            ))}
+        </div>
+      </section>
+
+      <section>
+        <H2>All sales</H2>
+        <div className="overflow-x-auto">
+          <table className={`${tbl.table} min-w-[760px]`}>
+            <thead>
+              <tr>
+                {["Company", "Buyer", "Date", "Founders", "Type", "Likely free", "Profile", "Source"].map((h) => (
+                  <th key={h} className={tbl.th}>
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody>
               {exits.map((e) => (
-                <tr key={e.id} className="align-top hover:bg-stone-50/70">
-                  <td className="px-4 py-3">
-                    <Link href={`/exits/${e.id}`} className="font-medium text-stone-900 hover:text-accent-ink">
+                <tr key={e.id} className="hover:bg-stone-50">
+                  <td className={tbl.td}>
+                    <Link href={`/exits/${e.id}`} className="font-medium hover:underline">
                       {e.company}
                     </Link>
-                    <p className="text-[12px] text-stone-500">{e.what}</p>
                   </td>
-                  <td className="px-4 py-3 text-stone-700">{e.acquirer}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-stone-700">{formatMonth(e.announced)}</td>
-                  <td className="px-4 py-3 text-stone-700">{e.founders.map((f) => f.name).join(", ")}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-stone-700 capitalize">{e.dealType}</td>
-                  <td className="px-4 py-3 whitespace-nowrap">
+                  <td className={tbl.td}>{e.acquirer}</td>
+                  <td className={`${tbl.td} whitespace-nowrap`}>{formatMonth(e.announced)}</td>
+                  <td className={`${tbl.td} text-stone-600`}>{e.founders.map((f) => f.name).join(", ")}</td>
+                  <td className={`${tbl.td} whitespace-nowrap capitalize`}>{e.dealType}</td>
+                  <td className={tbl.td}>
                     <FreeRange window={e.window} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className={tbl.td}>
                     <ExitTier tier={e.tier} />
                   </td>
-                  <td className="px-4 py-3">
-                    <a href={e.sources[0].url} target="_blank" rel="noopener noreferrer" className={link}>
+                  <td className={tbl.td}>
+                    <a href={e.sources[0].url} target="_blank" rel="noopener noreferrer" className={a}>
                       {e.sources[0].publisher}
                     </a>
                   </td>
@@ -157,46 +98,25 @@ export default function ExitsPage() {
             </tbody>
           </table>
         </div>
-        <LimitedDataNote deals={exits.length} founders={founders.length} />
+        <p className="mt-2 text-xs text-stone-500">
+          High profile: over $50M or national press. Low profile: everything else, listed first.
+        </p>
       </section>
     </div>
   );
 }
 
-function TimelineGroup({
-  title,
-  hint,
-  founders,
-  highlight,
-}: {
-  title: string;
-  hint: string;
-  founders: FounderRow[];
-  highlight?: boolean;
-}) {
-  if (founders.length === 0) return null;
+function NameList({ list }: { list: FounderRow[] }) {
   return (
-    <div className={`${card} ${highlight ? "border-accent-line ring-1 ring-accent-line/60" : ""}`}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-[15px] font-semibold text-stone-900">{title}</h3>
-        <span className="font-display text-2xl tabular-nums">{founders.length}</span>
-      </div>
-      <p className="mt-1 text-[12px] text-stone-500">{hint}</p>
-      <ul className="mt-4 space-y-2.5">
-        {founders.map((f) => (
-          <li key={`${f.exit.id}-${f.name}`} className="flex items-start justify-between gap-3 text-[13px]">
-            <div>
-              <Link href={`/exits/${f.exit.id}/${slugify(f.name)}`} className="font-medium text-stone-900 hover:text-accent-ink">
-                {f.name}
-              </Link>
-              <Link href={`/exits/${f.exit.id}`} className="block text-[12px] text-stone-500 hover:text-accent-ink">
-                {f.exit.company} → {f.exit.acquirer}
-              </Link>
-            </div>
-            <ExitTier tier={f.exit.tier} />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="mt-1 space-y-0.5">
+      {list.map((f) => (
+        <li key={`${f.exit.id}-${f.name}`} className="truncate">
+          <Link href={`/exits/${f.exit.id}/${slugify(f.name)}`} className="hover:underline">
+            {f.name}
+          </Link>
+          <span className="text-stone-400"> · {f.exit.company}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

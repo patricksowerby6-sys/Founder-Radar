@@ -24,8 +24,8 @@ export function StageSelect({
         aria-label="Pipeline stage"
         value={stage}
         onChange={(e) => setStage(id, e.target.value as PipelineStage)}
-        className={`w-full cursor-pointer appearance-none rounded-md border border-stone-200 bg-white text-stone-700 transition-colors hover:border-stone-300 focus:border-accent-line focus:ring-2 focus:ring-accent-soft focus:outline-none ${
-          compact ? "py-1 pr-6 pl-2 text-[12px]" : "py-2.5 pr-9 pl-3 text-sm"
+        className={`w-full cursor-pointer appearance-none rounded border border-stone-200 bg-white text-stone-700 hover:border-stone-300 focus:border-stone-400 focus:outline-none ${
+          compact ? "py-0.5 pr-6 pl-1.5 text-xs" : "py-1.5 pr-8 pl-2 text-sm"
         }`}
       >
         {STAGES.map((s) => (
@@ -55,11 +55,11 @@ export function NotesField({ id }: { id: string }) {
       <textarea
         value={notes}
         onChange={(e) => setNotes(id, e.target.value)}
-        rows={7}
-        placeholder="Notes from calls, intros, what they're building…"
-        className="w-full resize-y rounded-lg border border-stone-200 bg-stone-50/60 p-3.5 text-sm leading-relaxed text-stone-800 transition-colors placeholder:text-stone-400 focus:border-accent-line focus:bg-white focus:ring-2 focus:ring-accent-soft focus:outline-none"
+        rows={4}
+        placeholder="Notes"
+        className="w-full resize-y rounded border border-stone-200 p-2 text-sm text-stone-800 placeholder:text-stone-400 focus:border-stone-400 focus:outline-none"
       />
-      <p className="mt-2 text-xs text-stone-400">Saved automatically in this browser.</p>
+      <p className="mt-1 text-xs text-stone-400">Saved in this browser.</p>
     </div>
   );
 }

@@ -9,7 +9,7 @@ It finds people who sold an Australian startup, estimates when they're likely fr
 ## The pages
 
 - **Radar (home):** the 39 founders named in coverage of 21 Australian startup sales (2021–2025), ranked by who to talk to first. Each founder has a page with their score breakdown, sources, what to watch for, a pipeline stage and notes.
-- **Exit Radar:** the 21 sales themselves, with a timeline of when founders are likely free, a table and a page per deal.
+- **Exits:** the 21 sales themselves, with a timeline of when founders are likely free, a table and a page per deal.
 - **Thesis:** three groups of people I think make great founders, and how much real data the app has for each today:
   - **Repeat founders after a low-profile sale:** tracked, on the Radar.
   - **Industry veterans using AI:** partly tracked. New ASIC companies that pair an industry word with AI are flagged. Linking them to people needs paid director records.
@@ -51,7 +51,7 @@ npm run import:asic  # refresh the New companies list from ASIC
 | `src/lib/exits.ts` | Free-date estimates and Headline/Quiet rules |
 | `src/lib/radar.ts` | The Radar score and next-step rules |
 | `src/app/page.tsx` | Radar (home) |
-| `src/app/exits/` | Exit Radar, deal pages and founder pages |
+| `src/app/exits/` | Exits list, deal pages and founder pages |
 | `src/lib/segments.ts` | The thesis segments |
 | `src/app/thesis/page.tsx` | Thesis page |
 | `scripts/import-asic.mjs` | Pulls new company registrations from ASIC |

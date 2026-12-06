@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -13,16 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Serif used for page titles and founder names.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-});
-
 export const metadata: Metadata = {
-  title: "Founder Radar · Side Stage Ventures",
-  description: "Spot founders leaving top Australian scale-ups early.",
+  title: "Founder Radar",
+  description: "Founders from Australian startup sales, ranked by who to meet first.",
 };
 
 // The layout wraps every page: header on top, page content below.
@@ -30,16 +23,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans text-stone-900">
+      <body className="flex min-h-full flex-col bg-white font-sans text-sm text-stone-900">
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 pt-12 pb-20 sm:px-10">{children}</main>
-        <footer className="border-t border-stone-200/70">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-xs text-stone-400 sm:px-10">
-            <span>Prototype for a Side Stage Ventures application · Not affiliated</span>
-            <span>All data is real: founders and deals from public news (sources on every page), new companies from ASIC (CC BY 3.0 AU).</span>
-          </div>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-8 pb-16">{children}</main>
+        <footer className="mx-auto w-full max-w-5xl px-5 py-6 text-xs text-stone-400">
+          Prototype for a Side Stage Ventures application. Not affiliated. Data from public news and ASIC (CC BY 3.0 AU).
         </footer>
       </body>
     </html>

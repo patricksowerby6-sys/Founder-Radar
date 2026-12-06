@@ -17,77 +17,74 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
   const count = (r: string) => companies.filter((c) => matches(c, r)).length;
 
   const chip = (active: boolean) =>
-    `rounded-full px-3 py-1 text-[12px] font-medium ring-1 ring-inset transition-colors ${
-      active
-        ? "bg-accent text-white ring-accent"
-        : "bg-white text-stone-600 ring-stone-200 hover:text-stone-900 hover:ring-stone-300"
-    }`;
+    `rounded px-2 py-0.5 text-xs ${active ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`;
 
   return (
     <section>
-      <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter by why a company matched">
+      <div className="mb-3 flex flex-wrap gap-1" role="group" aria-label="Filter by why a company matched">
         <button type="button" className={chip(rule === null)} aria-pressed={rule === null} onClick={() => setRule(null)}>
-          All <span className="tabular-nums opacity-70">{companies.length}</span>
+          All {companies.length}
         </button>
         <button
           type="button"
           className={chip(rule === THESIS)}
           aria-pressed={rule === THESIS}
           onClick={() => setRule(THESIS)}
-          title="Tech companies whose name also names a traditional industry: possible industry veterans using AI"
+          title="Tech companies whose name also names a traditional industry"
         >
-          ★ Thesis match <span className="tabular-nums opacity-70">{count(THESIS)}</span>
+          Industry + tech {count(THESIS)}
         </button>
-        <span className="mx-1 w-px self-stretch bg-stone-200" aria-hidden />
         {rules.map((r) => (
           <button key={r} type="button" className={chip(rule === r)} aria-pressed={rule === r} onClick={() => setRule(r)}>
-            {r} <span className="tabular-nums opacity-70">{count(r)}</span>
+            {r} {count(r)}
           </button>
         ))}
       </div>
 
-      <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
-        {shown.map((c) => (
-          <li key={c.acn} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-6 py-4">
-            <div className="min-w-0 flex-1 basis-64">
-              <p className="truncate text-[15px] font-medium text-stone-900" title={c.name}>
+      <table className="w-full border-collapse">
+        <thead>
+          <tr>
+            <th className="border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500">Company</th>
+            <th className="hidden border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500 sm:table-cell">
+              Matched
+            </th>
+            <th className="border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500">Registered</th>
+            <th className="hidden border-b border-stone-200 py-2 text-left text-xs font-normal text-stone-500 sm:table-cell">
+              ABN
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((c) => (
+            <tr key={c.acn} className="hover:bg-stone-50">
+              <td className="border-b border-stone-100 py-2 pr-4" title={c.name}>
                 {displayName(c.name)}
-              </p>
-              <p className="mt-0.5 text-[12px] text-stone-400 tabular-nums">
-                ACN {formatAcn(c.acn)}
-                {c.type === "Public" && " · Public company"}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {industryOf(c.name) && (
-                <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent-ink">
-                  ★ {industryOf(c.name)}
-                </span>
-              )}
-              {c.matched.map((m) => (
-                <span key={m} className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-600">
-                  {m}
-                </span>
-              ))}
-            </div>
-            <p className="w-24 text-right text-[13px] text-stone-500 tabular-nums">{formatDate(c.registered)}</p>
-            <div className="w-28 text-right text-[13px]">
-              {c.abn ? (
-                <a
-                  href={abnLookupUrl(c.abn)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent"
-                >
-                  ABN Lookup ↗
-                </a>
-              ) : (
-                <span className="text-stone-400">No ABN yet</span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+                <span className="ml-2 text-xs text-stone-400 tabular-nums">ACN {formatAcn(c.acn)}</span>
+              </td>
+              <td className="hidden border-b border-stone-100 py-2 pr-4 text-stone-500 sm:table-cell">
+                {[industryOf(c.name), ...c.matched].filter(Boolean).join(", ")}
+              </td>
+              <td className="border-b border-stone-100 py-2 pr-4 whitespace-nowrap text-stone-500 tabular-nums">
+                {formatDate(c.registered)}
+              </td>
+              <td className="hidden border-b border-stone-100 py-2 text-stone-500 sm:table-cell">
+                {c.abn ? (
+                  <a
+                    href={abnLookupUrl(c.abn)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-stone-300 underline-offset-2 hover:decoration-stone-900"
+                  >
+                    Lookup
+                  </a>
+                ) : (
+                  "None yet"
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }

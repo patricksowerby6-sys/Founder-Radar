@@ -1,119 +1,108 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Eyebrow } from "@/components/Badges";
+import { H2, PageTitle, a, tbl } from "@/components/ui";
 import { getExitFounders, getExits } from "@/lib/exits";
 import { GITHUB_URL, VIDEO_URL } from "@/lib/links";
+import { RADAR_WEIGHTS } from "@/lib/radar";
 
-export const metadata: Metadata = { title: "About this build · Founder Radar" };
+export const metadata: Metadata = { title: "About · Founder Radar" };
 
-const card = "rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card";
-const link = "text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent";
-
-// About: the application in one page. The problem, the idea, the choices, and
-// what comes next.
+// About: the application in one short page.
 export default function AboutPage() {
   const deals = getExits().length;
   const founders = getExitFounders().length;
 
-  const steps = [
-    { title: "Find the sales", body: `${deals} Australian startup sales from 2021–2025, from public news.`, href: "/exits", label: "Exit Radar" },
-    { title: "Estimate when they're free", body: "Founders usually stay 2–3 years with the buyer. The tool estimates when, and labels it as an estimate.", href: "/exits", label: "Timeline" },
-    { title: "Rank who to meet first", body: `All ${founders} founders, scored on facts from the coverage, with the reasons shown.`, href: "/", label: "Radar" },
-    { title: "Check if they've started", body: "A new company is the clearest sign. New ASIC registrations are where to look.", href: "/companies", label: "New companies" },
-  ];
-
-  const choices = [
-    ["Real data only", "I started with made-up founders, then removed them. A small real sample shows more than a large fake one."],
-    ["A deliberately small dataset", `This is an intro build: ${deals} hand-checked deals, so it stays simple and every fact can be checked.`],
-    ["Facts, with sources", "Only people named in public coverage. Facts in my own words, linked to the article. No contact details."],
-    ["No scraping", "No LinkedIn. That rules out job-change signals for now, and the Thesis page says so."],
-    ["Estimates say they're estimates", "No deal stated an earn-out, so free dates assume a 24–36 month stay. Every date is marked “est.”"],
-    ["No AI for its own sake", "I built an AI summary, then removed it: it added cost without adding facts."],
-  ];
-
-  const next = [
-    "Scale up: hundreds of deals, collected automatically instead of by hand.",
-    "Replace the 24–36 month guess with real stay lengths, measured from past founders.",
-    "Find real earn-out terms in ASX announcements and ASIC filings.",
-    "Link founders to new companies using ASIC director records.",
-    "Map which LPs know each founder, so “who to call” becomes “who can introduce us”.",
-    "Add a “not relevant, and why” button so partners' feedback tunes the score.",
-  ];
+  const score = [
+    ["Timing", RADAR_WEIGHTS.timing, "Highest when they're likely free now"],
+    ["Low-profile sale", RADAR_WEIGHTS.quiet, "Small or undisclosed sales: fewer funds watching"],
+    ["Left the buyer", RADAR_WEIGHTS.stay, "Higher if the news says they left, lower if they stayed"],
+    ["Track record", RADAR_WEIGHTS.record, "Trade sale over merger or acqui-hire; +5 for a $10M+ price"],
+  ] as const;
 
   return (
-    <div className="space-y-12">
-      <div>
-        <Eyebrow>About this build</Eyebrow>
-        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Why I built this</h1>
-        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-stone-600">
-          A prototype for my application to Side Stage Ventures&apos; Investment Engineer role. It isn&apos;t affiliated
-          with or endorsed by Side Stage.
-        </p>
-        <p className="mt-4 flex flex-wrap gap-x-5 text-[14px]">
-          {VIDEO_URL && (
-            <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className={link}>
-              Watch the 2-min video
+    <div className="max-w-2xl space-y-8">
+      <PageTitle title="About">
+        A prototype for my Side Stage Ventures Investment Engineer application. Not affiliated with Side Stage.{" "}
+        {VIDEO_URL && (
+          <>
+            <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className={a}>
+              Video
             </a>
-          )}
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={link}>
-            Read the code on GitHub
-          </a>
+            {" · "}
+          </>
+        )}
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={a}>
+          Code
+        </a>
+      </PageTitle>
+
+      <section>
+        <H2>The idea</H2>
+        <p className="text-stone-700">
+          Founders who sold a startup usually stay with the buyer for 2–3 years, then often start again. When the sale
+          was small or undisclosed, few investors notice. Founder Radar finds them, estimates when they&apos;re free,
+          and ranks who to meet first.
         </p>
-      </div>
-
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className={card}>
-          <Eyebrow>The problem</Eyebrow>
-          <p className="mt-3 text-[15px] leading-relaxed text-stone-700">
-            Big funds now buy the same founder-tracking tools, so the same founders get the same emails on the same day.
-            The edge is in people other funds aren&apos;t looking at.
-          </p>
-        </div>
-        <div className={card}>
-          <Eyebrow>The idea</Eyebrow>
-          <p className="mt-3 text-[15px] leading-relaxed text-stone-700">
-            People who sold a startup quietly are among the most overlooked future founders. They&apos;ve done it once,
-            their next move is fairly predictable, and almost nobody is watching.
-          </p>
-        </div>
       </section>
 
       <section>
-        <h2 className="font-display text-3xl tracking-tight text-stone-900">How it works</h2>
-        <ol className="mt-4 grid gap-4 md:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.title} className={card}>
-              <p className="text-[14px] font-medium text-stone-900">
-                <span className="mr-1.5 text-accent-ink tabular-nums">{i + 1}.</span>
-                {s.title}
-              </p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600">{s.body}</p>
-              <Link href={s.href} className={`mt-2 inline-block text-[13px] ${link}`}>
-                {s.label}
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <H2>What&apos;s in it</H2>
+        <ul className="list-disc space-y-1 pl-4 text-stone-700">
+          <li>
+            <Link href="/exits" className={a}>
+              Exits
+            </Link>
+            : {deals} Australian startup sales, 2021–25, each linked to its source.
+          </li>
+          <li>
+            <Link href="/" className={a}>
+              Radar
+            </Link>
+            : the {founders} founders named in that coverage, scored and ranked.
+          </li>
+          <li>
+            <Link href="/companies" className={a}>
+              New companies
+            </Link>
+            : tech-sounding companies newly registered with ASIC.
+          </li>
+        </ul>
+      </section>
+
+      <section id="score" className="scroll-mt-6">
+        <H2>How the score works</H2>
+        <table className={tbl.table}>
+          <tbody>
+            {score.map(([label, max, what]) => (
+              <tr key={label}>
+                <td className={`${tbl.td} whitespace-nowrap`}>{label}</td>
+                <td className={`${tbl.td} text-right tabular-nums`}>{max}</td>
+                <td className={`${tbl.td} text-stone-500`}>{what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-stone-500">Never uses age, gender or schooling. It picks who to look at first, not who to back.</p>
       </section>
 
       <section>
-        <h2 className="font-display text-3xl tracking-tight text-stone-900">Choices I made</h2>
-        <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {choices.map(([title, body]) => (
-            <div key={title}>
-              <dt className="text-[14px] font-medium text-stone-900">{title}</dt>
-              <dd className="mt-1 text-[14px] leading-relaxed text-stone-600">{body}</dd>
-            </div>
-          ))}
-        </dl>
+        <H2>Choices</H2>
+        <ul className="list-disc space-y-1 pl-4 text-stone-700">
+          <li>Small, hand-checked dataset to keep this intro build simple.</li>
+          <li>Real data only. No made-up people, no LinkedIn scraping, no contact details.</li>
+          <li>Estimates are labelled. No deal stated an earn-out, so free dates assume 24–36 months.</li>
+          <li>No AI where it adds cost but not facts.</li>
+        </ul>
       </section>
 
-      <section className={card}>
-        <Eyebrow>With more data and more time</Eyebrow>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-[14px] leading-relaxed text-stone-700 marker:text-stone-400">
-          {next.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
+      <section>
+        <H2>Next, with more time</H2>
+        <ol className="list-decimal space-y-1 pl-4 text-stone-700">
+          <li>Hundreds of deals, collected automatically.</li>
+          <li>Real stay lengths from past founders, instead of 24–36 months.</li>
+          <li>Real earn-out terms from ASX and ASIC filings.</li>
+          <li>ASIC director records to spot founders registering new companies.</li>
+          <li>Which LPs know each founder, for warm intros.</li>
         </ol>
       </section>
     </div>
