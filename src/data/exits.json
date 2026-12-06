@@ -560,7 +560,10 @@
       "city": "Sydney",
       "acquirer": "Canva",
       "announced": "2025-06",
-      "dealSize": null,
+      "dealSize": {
+        "amountM": 22.5,
+        "text": "A$22.5 million (from Canva's ASIC filings, reported later)"
+      },
       "dealType": "trade sale",
       "founders": [
         {
@@ -585,6 +588,11 @@
           "publisher": "Canva",
           "title": "MagicBrief to join Canva",
           "url": "https://www.canva.com/newsroom/news/magicbrief-acquisition"
+        },
+        {
+          "publisher": "Capital Brief",
+          "title": "Canva paid $22.5m for MagicBrief",
+          "url": "https://www.capitalbrief.com/article/canva-paid-225m-for-ai-startup-magicbrief-gets-house-in-order-before-ipo-292d5bfa-aae8-4e48-b5d1-17ac0091d30c/"
         }
       ]
     },
