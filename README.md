@@ -11,6 +11,7 @@ It spots promising founders early, ranks them by how soon a seed fund should act
 
 - **Founders are fictional sample data.** Every person in `src/data/founders.json` is made up. Real companies (Canva, Atlassian and so on) appear only as their former employers.
 - **New companies are real.** The New companies page lists tech-sounding Australian companies registered in the last 14 days, from ASIC's public [Company Dataset](https://data.gov.au/data/dataset/asic-companies) (CC BY 3.0 AU).
+- **Exit Radar is real.** 21 Australian startup sales from 2021–2025, taken from public news coverage. We store facts in our own words with a link to each source, and list only founders named in that coverage. "Likely free" dates are estimates: the stated earn-out if there is one, otherwise 24–36 months after the sale.
 
 Every page says which kind of data it shows, so the two never blur.
 
@@ -52,6 +53,9 @@ Deliberately left out: age, gender, school or university, and popularity measure
 | `src/app/founder/[id]/page.tsx` | Founder profile with score breakdown |
 | `src/app/pipeline/page.tsx` | Pipeline board |
 | `src/app/companies/page.tsx` | New companies from ASIC |
+| `src/data/exits.json` | Startup exits 2021–2025, facts and sources |
+| `src/lib/exits.ts` | Free-date estimates and Headline/Quiet rules |
+| `src/app/exits/` | Exit Radar: timeline, table and deal pages |
 | `src/app/scoring/page.tsx` | How scoring works |
 | `src/lib/segments.ts` | The founder segments: thesis, signals and risks |
 | `src/app/thesis/page.tsx` | Thesis page |

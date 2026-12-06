@@ -1,0 +1,731 @@
+{
+  "collected": "2026-12-06",
+  "note": "Facts only, written in our own words, with the source for each deal. No article text is stored. Founders are only people named in the linked coverage.",
+  "exits": [
+    {
+      "id": "a-cloud-guru",
+      "company": "A Cloud Guru",
+      "what": "Cloud skills training",
+      "city": "Melbourne",
+      "acquirer": "Pluralsight",
+      "announced": "2021-06-02",
+      "dealSize": {
+        "amountM": 2000,
+        "text": "Believed to be about $2 billion (not officially disclosed)"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Sam Kroonenburg"
+        },
+        {
+          "name": "Ryan Kroonenburg"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Deal closed 8 July 2021.",
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "A Cloud Guru sells to Pluralsight",
+          "url": "https://www.startupdaily.net/2021/06/skills-startup-a-cloud-guru-sells-to-pluralsight-on-2-billion-after-just-five-years/"
+        },
+        {
+          "publisher": "Pluralsight",
+          "title": "Pluralsight to acquire A Cloud Guru",
+          "url": "https://www.pluralsight.com/resources/blog/news/pluralsight-to-acquire-a-cloud-guru"
+        }
+      ]
+    },
+    {
+      "id": "speakeasy",
+      "company": "Speakeasy",
+      "what": "Live-event video streaming",
+      "city": "Melbourne",
+      "acquirer": "Acumino",
+      "announced": "2021-08",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "John O'Sullivan",
+          "note": "CEO and co-founder. Kept on as an adviser."
+        },
+        {
+          "name": "Kerry Tate",
+          "note": "Co-founder. Kept on as an adviser; later joined CredShare."
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Buyer bought all key assets; co-founders kept on as advisers.",
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "Acumino acquires Melbourne startup Speakeasy",
+          "url": "https://www.startupdaily.net/2021/08/singapore-venture-studio-acumino-acquires-melbourne-startup-speakeasy/"
+        }
+      ]
+    },
+    {
+      "id": "clipchamp",
+      "company": "Clipchamp",
+      "what": "Browser video editor",
+      "city": "Brisbane",
+      "acquirer": "Microsoft",
+      "announced": "2021-09-07",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Alexander Dreiling"
+        },
+        {
+          "name": "Sören Balko"
+        },
+        {
+          "name": "David Hewitt"
+        },
+        {
+          "name": "Tobi Raub"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Founders join Microsoft's 365 division and stay in Brisbane.",
+      "sources": [
+        {
+          "publisher": "SmartCompany",
+          "title": "Clipchamp acquired by Microsoft",
+          "url": "https://www.smartcompany.com.au/startupsmart/news/clipchamp-acquired-microsoft/"
+        },
+        {
+          "publisher": "TechCrunch",
+          "title": "Microsoft acquires Clipchamp",
+          "url": "https://techcrunch.com/2021/09/08/microsoft-acquires-video-creation-and-editing-software-maker-clipchamp"
+        }
+      ]
+    },
+    {
+      "id": "gameface",
+      "company": "Gameface.AI",
+      "what": "AI sports video analysis",
+      "city": "Australia",
+      "acquirer": "Slinger Bags",
+      "announced": "2021-09",
+      "dealSize": {
+        "amountM": 33,
+        "text": "About $33 million"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Jalal Shaik"
+        },
+        {
+          "name": "James Melvin Ebenezer"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "SmartCompany",
+          "title": "Gameface.AI acquired for $33 million",
+          "url": "https://www.smartcompany.com.au/finance/gameface-ai-acquired-33-million/"
+        }
+      ]
+    },
+    {
+      "id": "conx",
+      "company": "ConX",
+      "what": "Construction takeoff and estimating software",
+      "city": "Sydney",
+      "acquirer": "Houzz",
+      "announced": "2021-12-15",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Annie Slattery"
+        },
+        {
+          "name": "Keith Moore"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Product relaunched as Houzz Pro Takeoffs.",
+      "sources": [
+        {
+          "publisher": "Houzz",
+          "title": "Houzz acquires ConX",
+          "url": "https://www.houzz.com.au/press/816/Houzz-Acquires-ConX-Launches-Houzz-Pro-Takeoffs-for-Contractors"
+        }
+      ]
+    },
+    {
+      "id": "car-next-door",
+      "company": "Car Next Door",
+      "what": "Peer-to-peer car sharing",
+      "city": "Sydney",
+      "acquirer": "Uber",
+      "announced": "2022-01-19",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Will Davies"
+        },
+        {
+          "name": "Dave Trumbull"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Runs independently under Uber's Australian team; leadership stays.",
+      "sources": [
+        {
+          "publisher": "SmartCompany",
+          "title": "Uber acquires Car Next Door",
+          "url": "https://www.smartcompany.com.au/startupsmart/uber-acquires-car-next-door/"
+        },
+        {
+          "publisher": "Uber",
+          "title": "Uber acquires Car Next Door",
+          "url": "https://www.uber.com/en-AU/newsroom/carnextdoor/"
+        }
+      ]
+    },
+    {
+      "id": "portt",
+      "company": "Portt",
+      "what": "Procurement and contract software",
+      "city": "Sydney",
+      "acquirer": "Advanced (UK)",
+      "announced": "2022-03-07",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Andre Pinkowski"
+        },
+        {
+          "name": "Chris Holmes"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "Portt sells to UK software company",
+          "url": "https://www.startupdaily.net/2022/03/sydney-procurement-tech-venture-portt-sells-to-uk-software-company/"
+        }
+      ]
+    },
+    {
+      "id": "lvly",
+      "company": "LVLY",
+      "what": "Flower and gift delivery",
+      "city": "Melbourne",
+      "acquirer": "Limitless Technology",
+      "announced": "2022-04",
+      "dealSize": {
+        "amountM": 35,
+        "text": "About $35 million"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Hannah Spilva",
+          "note": "Joins the buyer's board."
+        },
+        {
+          "name": "Verity Tuck",
+          "note": "Reported to be leaving the business.",
+          "leftAtDeal": true
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "LVLY sells for $35 million",
+          "url": "https://www.startupdaily.net/2022/04/blooming-marvellous-gifting-startup-lvly-sells-for-35-million-with-global-plans/"
+        },
+        {
+          "publisher": "SmartCompany",
+          "title": "LVLY acquired for $35 million",
+          "url": "https://www.smartcompany.com.au/finance/mergers-and-acquisitions/australian-flower-delivery-startup-lvly-acquired-35-million-limitless-technology/"
+        }
+      ]
+    },
+    {
+      "id": "vai-photonics",
+      "company": "Vai Photonics",
+      "what": "Photonic navigation sensors (ANU spinout)",
+      "city": "Canberra",
+      "acquirer": "Advanced Navigation",
+      "announced": "2022-05",
+      "dealSize": {
+        "amountM": 40,
+        "text": "Up to $40 million"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Lyle Roberts"
+        },
+        {
+          "name": "James Spollard"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "Vai Photonics in $40 million acquisition deal",
+          "url": "https://startupdaily.net/2022/05/year-old-anu-startup-vai-photonics-navigates-40-million-acquisition-deal"
+        }
+      ]
+    },
+    {
+      "id": "milkrun",
+      "company": "Milkrun",
+      "what": "Rapid grocery delivery",
+      "city": "Sydney",
+      "acquirer": "Woolworths",
+      "announced": "2023-05-25",
+      "dealSize": {
+        "amountM": 10,
+        "text": "Reported about $10 million (Woolworths didn't comment)"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Dany Milham",
+          "note": "The business had already closed; the brand and customers were sold.",
+          "leftAtDeal": true
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Woolworths rebranded its Metro60 app as Milkrun.",
+      "sources": [
+        {
+          "publisher": "Forbes Australia",
+          "title": "Woolworths buys Milkrun",
+          "url": "https://www.forbes.com.au/news/investing/woolworths-acquires-milkrun/"
+        },
+        {
+          "publisher": "SmartCompany",
+          "title": "Milkrun is back",
+          "url": "https://www.smartcompany.com.au/startupsmart/milkrun-is-back-woolworths-metro60-acquisition/"
+        }
+      ]
+    },
+    {
+      "id": "foodbomb",
+      "company": "Foodbomb",
+      "what": "Wholesale food marketplace",
+      "city": "Sydney",
+      "acquirer": "Ordermentum",
+      "announced": "2023-09-20",
+      "dealSize": null,
+      "dealType": "merger",
+      "founders": [
+        {
+          "name": "Paul Tory"
+        },
+        {
+          "name": "Josh Goulburn"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Combined group raised $16 million alongside the deal.",
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Ordermentum and Foodbomb merge",
+          "url": "https://www.businessnewsaustralia.com/articles/ordermentum-and-foodbomb-in--100m-merger-with--16m-raise-to-power-growth.html"
+        },
+        {
+          "publisher": "Inside FMCG",
+          "title": "Ordermentum acquires Foodbomb",
+          "url": "https://insidefmcg.com.au/2023/09/20/ordermentum-acquires-foodbomb-secures-16-million-in-capital-round/"
+        }
+      ]
+    },
+    {
+      "id": "birth-beat",
+      "company": "Birth Beat",
+      "what": "Online childbirth education",
+      "city": "Australia",
+      "acquirer": "Device Technologies",
+      "announced": "2023-12",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Edwina Sharrock",
+          "note": "Will keep working with the buyer on Birth Beat."
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "Birth Beat acquired by Device Technologies",
+          "url": "https://www.startupdaily.net/?p=115187"
+        },
+        {
+          "publisher": "CB Insights",
+          "title": "Deal date",
+          "url": "https://www.cbinsights.com/company/birthbeat"
+        }
+      ]
+    },
+    {
+      "id": "plann",
+      "company": "Plann",
+      "what": "Social media scheduling",
+      "city": "Australia",
+      "acquirer": "Linktree",
+      "announced": "2024-08-15",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Christy Laurence",
+          "note": "Stays to run Plann inside Linktree."
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Plann acquired by Linktree",
+          "url": "https://www.businessnewsaustralia.com/articles/social-media-scheduling-startup-plann-acquired-by-linktree.html"
+        },
+        {
+          "publisher": "TechCrunch",
+          "title": "Linktree acquires Plann",
+          "url": "https://techcrunch.com/2024/08/15/linktree-acquires-plann-social-media-scheduling-tool"
+        }
+      ]
+    },
+    {
+      "id": "flux",
+      "company": "Flux",
+      "what": "Money education app for young people",
+      "city": "Sydney",
+      "acquirer": "Netwealth",
+      "announced": "2024-10-09",
+      "dealSize": {
+        "amountM": 2.46,
+        "text": "$2.46 million"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Gustavo Hoirisch"
+        },
+        {
+          "name": "Justin Joffe"
+        },
+        {
+          "name": "Brett Joffe"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Netwealth's $2.46m acquisition of Flux",
+          "url": "https://www.businessnewsaustralia.com/articles/netwealth-targets-younger-investors-through--2-46m-acquisition-of-flux-corp-platform.html"
+        }
+      ]
+    },
+    {
+      "id": "waave",
+      "company": "Waave",
+      "what": "Pay-by-bank payments",
+      "city": "Sydney",
+      "acquirer": "Banked (UK)",
+      "announced": "2024-10-14",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Ben Zyl"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Waave snapped up by Banked",
+          "url": "https://www.businessnewsaustralia.com/articles/sydney-open-banking-app-waave-snapped-up-by-uk-fintech-banked.html"
+        },
+        {
+          "publisher": "Finextra",
+          "title": "Banked buys Waave",
+          "url": "https://finextra.com/newsarticle/44859/banked-buys-australian-a2a-payments-outfit-waave"
+        }
+      ]
+    },
+    {
+      "id": "entrylevel",
+      "company": "EntryLevel",
+      "what": "Tech skills training",
+      "city": "Sydney",
+      "acquirer": "HEX",
+      "announced": "2025-01-24",
+      "dealSize": null,
+      "dealType": "merger",
+      "founders": [
+        {
+          "name": "Ajay Prakash"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "HEX acquires EntryLevel",
+          "url": "https://www.startupdaily.net/topic/work-skills-edtech-hex-acquires-sydney-tech-training-startup-entrylevel/"
+        },
+        {
+          "publisher": "Business News Australia",
+          "title": "Edtechs merge",
+          "url": "https://www.businessnewsaustralia.com/articles/edtechs-merge-as-innovation-program-provider-hex-acquires-upskilling-startup-entrylevel.html"
+        }
+      ]
+    },
+    {
+      "id": "magicbrief",
+      "company": "MagicBrief",
+      "what": "AI ad creative analytics",
+      "city": "Sydney",
+      "acquirer": "Canva",
+      "announced": "2025-06",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "George Howes"
+        },
+        {
+          "name": "Dan Nolan"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Team of about ten joins Canva; product runs on its own for now.",
+      "sources": [
+        {
+          "publisher": "Forbes Australia",
+          "title": "Canva to acquire MagicBrief",
+          "url": "https://www.forbes.com.au/news/innovation/canva-to-acquire-australian-ai-platform-magicbrief/"
+        },
+        {
+          "publisher": "Canva",
+          "title": "MagicBrief to join Canva",
+          "url": "https://www.canva.com/newsroom/news/magicbrief-acquisition"
+        }
+      ]
+    },
+    {
+      "id": "caleb-and-brown",
+      "company": "Caleb & Brown",
+      "what": "Crypto brokerage",
+      "city": "Melbourne",
+      "acquirer": "Swyftx",
+      "announced": "2025-07-02",
+      "dealSize": {
+        "amountM": 100,
+        "text": "Understood to be over $100 million (not disclosed)"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Rupert Hackett"
+        },
+        {
+          "name": "Prash Puspanathan"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Swyftx signs $100m-plus deal for Caleb & Brown",
+          "url": "https://www.businessnewsaustralia.com/articles/swyftx-signs-record--100m-plus-crypto-deal-for-caleb---brown-to-target-wealthy-us-investors.html"
+        }
+      ]
+    },
+    {
+      "id": "worksafe-guardian",
+      "company": "WorkSafe Guardian",
+      "what": "Lone-worker safety app",
+      "city": "Adelaide",
+      "acquirer": "Ideagen (UK)",
+      "announced": "2025-08-11",
+      "dealSize": null,
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Greg Lindner"
+        },
+        {
+          "name": "Adam Whittaker"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Startup Daily",
+          "title": "WorkSafe Guardian acquired by Ideagen",
+          "url": "https://www.startupdaily.net/topic/business/south-australian-startup-worksafe-guardian-acquired-by-uk-risk-management-software-firm-ideagen/"
+        },
+        {
+          "publisher": "InDaily",
+          "title": "Adelaide app sold to global leader",
+          "url": "https://www.indailysa.com.au/news/business/2025/08/18/adelaide-app-sold-to-global-leader-for-secret-sum"
+        }
+      ]
+    },
+    {
+      "id": "pathfindr",
+      "company": "Pathfindr",
+      "what": "AI adoption and training for companies",
+      "city": "Melbourne",
+      "acquirer": "Affinda Group",
+      "announced": "2025-10",
+      "dealSize": {
+        "amountM": 15,
+        "text": "$15 million, paid in shares"
+      },
+      "dealType": "trade sale",
+      "founders": [
+        {
+          "name": "Dawid Naude",
+          "note": "Stays on to run Pathfindr."
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": null,
+      "sources": [
+        {
+          "publisher": "Business News Australia",
+          "title": "Affinda acquires Pathfindr in $15m deal",
+          "url": "https://www.businessnewsaustralia.com/articles/affinda-group-acquires-pathfindr-ai-transformation.html"
+        },
+        {
+          "publisher": "Affinda",
+          "title": "Two Melbourne AI companies become one",
+          "url": "https://www.affinda.com/news/two-melbourne-ai-companies-become-one-in-15-million-buyout"
+        }
+      ]
+    },
+    {
+      "id": "fingertip",
+      "company": "Fingertip",
+      "what": "All-in-one page for small businesses",
+      "city": "Melbourne",
+      "acquirer": "Linktree",
+      "announced": "2025-11-13",
+      "dealSize": null,
+      "dealType": "acqui-hire",
+      "founders": [
+        {
+          "name": "Olly Hoffman"
+        },
+        {
+          "name": "Matthew Blode"
+        }
+      ],
+      "earnOut": {
+        "mentioned": false,
+        "months": null
+      },
+      "afterDeal": "Five-person team joins Linktree; Fingertip product closes.",
+      "sources": [
+        {
+          "publisher": "SmartCompany",
+          "title": "Linktree acquires Fingertip to shut it down",
+          "url": "https://www.smartcompany.com.au/startupsmart/linktree-acquires-leibovich-brothers-backed-fingertip-to-shut-it-down/"
+        },
+        {
+          "publisher": "Business News Australia",
+          "title": "Linktree acquires Fingertip",
+          "url": "https://www.businessnewsaustralia.com/articles/linktree-acquires-emerging-melbourne-based-competitor-fingertip.html"
+        }
+      ]
+    }
+  ]
+}

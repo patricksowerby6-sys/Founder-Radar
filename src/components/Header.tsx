@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const NAV = [
   { href: "/", label: "Radar" },
   { href: "/thesis", label: "Thesis" },
+  { href: "/exits", label: "Exit Radar" },
   { href: "/pipeline", label: "Pipeline" },
   { href: "/companies", label: "New companies" },
 ];
@@ -53,9 +54,9 @@ export function Header() {
           </nav>
         </div>
         {/* Say which kind of data this page shows, so real and sample never blur. */}
-        {pathname.startsWith("/companies") ? (
+        {pathname.startsWith("/companies") || pathname.startsWith("/exits") ? (
           <span className="rounded-md border border-accent-line bg-accent-soft px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-accent-ink uppercase">
-            Real data · ASIC
+            {pathname.startsWith("/exits") ? "Real data · public news" : "Real data · ASIC"}
           </span>
         ) : (
           <span className="rounded-md border border-dashed border-stone-300 bg-white px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] text-stone-600 uppercase">
