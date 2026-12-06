@@ -3,11 +3,11 @@ import { type ExitRow, type FreeWindow, formatMonth } from "@/lib/exits";
 export function ExitTier({ tier }: { tier: ExitRow["tier"] }) {
   return tier === "Quiet" ? (
     <span className="rounded-md border border-accent-line bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-ink">
-      Quiet
+      Low profile
     </span>
   ) : (
     <span className="rounded-md border border-stone-200 bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
-      Headline
+      High profile
     </span>
   );
 }

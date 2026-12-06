@@ -38,7 +38,7 @@ export default function ExitsPage() {
     { label: "Exits tracked (2021–2025)", value: exits.length },
     { label: "Founders named in coverage", value: founders.length },
     { label: "Likely free right now", value: open.length },
-    { label: "Quiet exits", value: exits.filter((e) => e.tier === "Quiet").length },
+    { label: "Low-profile sales", value: exits.filter((e) => e.tier === "Quiet").length },
   ];
 
   return (
@@ -48,8 +48,8 @@ export default function ExitsPage() {
         <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Exit Radar</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
           People who have sold a startup often start another once they&apos;re free of the buyer. This page tracks
-          Australian startup sales from 2021 to 2025 and estimates when each founder is likely free. Quiet exits come
-          first: those are the founders fewer funds are watching.
+          Australian startup sales from 2021 to 2025 and estimates when each founder is likely free. Low-profile sales
+          come first: those are the founders fewer funds are watching.
         </p>
         <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-stone-500">
           This is where the{" "}
@@ -88,9 +88,9 @@ export default function ExitsPage() {
             left at the deal, they count as free from that date.
           </p>
           <p>
-            <span className="font-medium text-stone-900">Headline or Quiet. </span>
-            Headline means a deal over ${HEADLINE_DEAL_M}M or coverage by national media in our sources. Everything
-            else is Quiet. Estimates as at {formatDate(AS_OF)}.
+            <span className="font-medium text-stone-900">High or low profile. </span>
+            High profile means a deal over ${HEADLINE_DEAL_M}M or national press in our sources. Everything else is
+            low profile. Estimates as at {formatDate(AS_OF)}.
           </p>
         </div>
       </section>
@@ -103,8 +103,8 @@ export default function ExitsPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <TimelineGroup
-            title="Window open now"
-            hint="Inside the estimated 2–3 year stay. The best time to reach out."
+            title="Likely free now"
+            hint="Inside the usual 2–3 years founders stay with a buyer. A good time to connect."
             founders={open}
             highlight
           />
@@ -123,7 +123,7 @@ export default function ExitsPage() {
       <section className="space-y-5">
         <div>
           <Eyebrow>All exits</Eyebrow>
-          <h2 className="mt-2 font-display text-3xl tracking-tight text-stone-900">Quiet first</h2>
+          <h2 className="mt-2 font-display text-3xl tracking-tight text-stone-900">Low profile first</h2>
         </div>
         <div className="overflow-x-auto rounded-2xl border border-stone-200/80 bg-white shadow-card">
           <table className="w-full min-w-[960px] text-left text-[13px]">

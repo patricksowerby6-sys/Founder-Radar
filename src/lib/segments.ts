@@ -18,10 +18,10 @@ export type Segment = {
 export const SEGMENTS: Segment[] = [
   {
     key: "repeat-founder",
-    name: "Repeat founders after a quiet exit",
+    name: "Repeat founders after a low-profile sale",
     short: "Repeat founder",
     thesis:
-      "Someone who has already built and sold a startup knows how to do it again, and often starts again once they're free of the buyer. The ones who sold quietly get far less attention than the headline names.",
+      "Someone who has already built and sold a startup knows how to do it again, and often starts again once they're free of the buyer. The ones whose sale was small or undisclosed get far less attention than the big names.",
     why: [
       "They've done the whole journey once: building, hiring, raising and selling a company.",
       "Their next move is fairly predictable: most stay with the buyer for 2–3 years, then leave.",

@@ -45,13 +45,13 @@ function timing(f: FounderRow): RadarPart {
   const base = { key: "timing" as const, label: "Timing", max };
   const w = f.window;
   if (w.status === "open")
-    return { ...base, points: max, reason: "Inside the estimated window when founders usually leave the buyer." };
+    return { ...base, points: max, reason: "Likely free now: past the 2 years founders usually stay with a buyer." };
   if (w.status === "upcoming") {
     const m = monthsBetween(AS_OF, w.early);
     return {
       ...base,
       points: Math.max(10, max - 4 * m),
-      reason: `Window estimated to open in about ${plural(m, "month")}. 4 points off per month to go.`,
+      reason: `Likely free in about ${plural(m, "month")}. 4 points off per month to go.`,
     };
   }
   const since = monthsBetween(w.late, AS_OF);
@@ -61,7 +61,7 @@ function timing(f: FounderRow): RadarPart {
     reason:
       w.basis === "left"
         ? `Left at the deal, ${plural(since, "month")} ago. They may already have started something.`
-        : `Past the estimated window by ${plural(since, "month")}. They may already have started something.`,
+        : `Likely free for ${plural(since, "month")} already. They may have started something.`,
   };
 }
 
@@ -69,12 +69,12 @@ function quiet(f: FounderRow): RadarPart {
   const isQuiet = f.exit.tier === "Quiet";
   return {
     key: "quiet",
-    label: "Under the radar",
+    label: "Low profile",
     max: RADAR_WEIGHTS.quiet,
     points: isQuiet ? 20 : 5,
     reason: isQuiet
-      ? "Quiet exit: fewer funds will be watching this founder."
-      : `Headline exit (${f.exit.tierReason.toLowerCase()}): every fund will know this name.`,
+      ? "Small or undisclosed sale: fewer funds will be watching this founder."
+      : `High-profile sale (${f.exit.tierReason.toLowerCase()}): every fund will know this name.`,
   };
 }
 
@@ -102,11 +102,11 @@ function record(f: FounderRow): RadarPart {
 function action(f: FounderRow): RadarAction {
   const w = f.window;
   if (w.status === "open")
-    return { key: "priority", label: "Reach out now", why: "Their likely-free window is open. Get to know them before they start raising." };
+    return { key: "priority", label: "Good time to connect", why: "They're likely free now. A good time to get to know them, before they start raising." };
   if (w.status === "upcoming") {
     return monthsBetween(AS_OF, w.early) <= 6
-      ? { key: "coffee", label: "Warm up early", why: "Their window opens within six months. Build the relationship now." }
-      : { key: "watch", label: "Watch", why: "Their window is more than six months away. Keep them on the list." };
+      ? { key: "coffee", label: "Connect early", why: "Likely free within six months. Worth building the relationship now." }
+      : { key: "watch", label: "Watch", why: "Likely free in more than six months. Keep them on the list." };
   }
   return { key: "event", label: "Check what they're doing", why: "They're probably free already. Check whether they've started something new." };
 }

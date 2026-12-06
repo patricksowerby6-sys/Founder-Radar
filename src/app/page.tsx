@@ -1,162 +1,114 @@
 import Link from "next/link";
 import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
-import { ExitTier, FreeRange, LimitedDataNote } from "@/components/ExitBits";
+import { ExitTier, FreeRange } from "@/components/ExitBits";
 import { formatMonth, getExits } from "@/lib/exits";
-import { RADAR_WEIGHTS, getRadarFounders } from "@/lib/radar";
+import { RADAR_WEIGHTS, type RadarFounder, getRadarFounders } from "@/lib/radar";
 import { AS_OF, formatDate } from "@/lib/dates";
+import { GITHUB_URL, VIDEO_URL } from "@/lib/links";
 
-// The whole app in four steps, so each page's job is clear.
-const FLOW = [
-  {
-    title: "Decide who to look for",
-    body: "Three kinds of people we think make great founders. This Radar covers repeat founders, using real data.",
-    links: [{ href: "/thesis", label: "Thesis" }],
-  },
-  {
-    title: "Find them",
-    body: "Australian startup sales from 2021 to 2025, from public news, with an estimate of when each founder is free.",
-    links: [{ href: "/exits", label: "Exit Radar" }],
-  },
-  {
-    title: "Rank who to call first",
-    body: "This page. Every real founder, scored on facts from the coverage, with the reasons shown.",
-    links: [],
-  },
-  {
-    title: "Check if they've started",
-    body: "A new company is the clearest sign. New ASIC registrations are the place to look.",
-    links: [{ href: "/companies", label: "New companies" }],
-  },
-];
+const SHOW_FIRST = 10;
+const link = "text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent";
 
 const PARTS = [
-  {
-    label: "Timing",
-    max: RADAR_WEIGHTS.timing,
-    what: "Full points inside the likely-free window. Fewer the further away it is, or the longer it's passed.",
-  },
-  {
-    label: "Under the radar",
-    max: RADAR_WEIGHTS.quiet,
-    what: "Quiet exits score higher, because fewer funds are watching.",
-  },
-  {
-    label: "After the deal",
-    max: RADAR_WEIGHTS.stay,
-    what: "Higher if coverage says they left, lower if it says they stayed on.",
-  },
-  {
-    label: "Track record",
-    max: RADAR_WEIGHTS.record,
-    what: "A trade sale beats a merger or acqui-hire, plus 5 for a disclosed price of $10M or more.",
-  },
+  { label: "Timing", max: RADAR_WEIGHTS.timing, what: "Highest when they're likely free now." },
+  { label: "Low profile", max: RADAR_WEIGHTS.quiet, what: "Small or undisclosed sales score higher: fewer funds are watching." },
+  { label: "After the deal", max: RADAR_WEIGHTS.stay, what: "Higher if the news says they left, lower if they stayed on." },
+  { label: "Track record", max: RADAR_WEIGHTS.record, what: "Trade sales and disclosed prices of $10M+ score higher." },
 ];
 
-// Radar (home): real founders from Exit Radar, ranked by who to talk to first.
+// Radar (home). Built for a reviewer with 60 seconds: the finding first,
+// then who to meet, then how the score works.
 export default function RadarPage() {
   const founders = getRadarFounders();
-  const openNow = founders.filter((f) => f.window.status === "open").length;
-  const soon = founders.filter((f) => f.action.key === "coffee").length;
-  const quiet = founders.filter((f) => f.exit.tier === "Quiet").length;
-
-  const stats = [
-    { label: "Real founders ranked", value: founders.length },
-    { label: "Likely free now", value: openNow },
-    { label: "Free within six months", value: soon },
-    { label: "From quiet exits", value: quiet },
-  ];
+  const exits = getExits();
+  const freeNow = founders.filter((f) => f.window.status === "open" && f.exit.tier === "Quiet");
+  const top = founders.slice(0, SHOW_FIRST);
+  const rest = founders.slice(SHOW_FIRST);
 
   return (
-    <div className="space-y-10">
-      <div>
-        <Eyebrow>Estimates as of {formatDate(AS_OF)}</Eyebrow>
-        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Radar</h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
-          Real founders who sold an Australian startup between 2021 and 2025, ranked by who to talk to first. Every
-          score uses only facts from public news and an estimate of when they&apos;re free. Nothing about them is made
-          up.
-        </p>
-        <div className="mt-4">
-          <LimitedDataNote deals={getExits().length} founders={founders.length} />
-        </div>
-      </div>
-
-      <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6">
-        <Eyebrow>How it fits together</Eyebrow>
-        <ol className="mt-4 grid gap-5 text-[14px] leading-relaxed text-stone-700 md:grid-cols-4">
-          {FLOW.map((step, i) => (
-            <li key={step.title}>
-              <p className="font-medium text-stone-900">
-                <span className="mr-1.5 text-accent-ink tabular-nums">{i + 1}.</span>
-                {step.title}
-              </p>
-              <p className="mt-1">{step.body}</p>
-              {step.links.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="mt-1.5 inline-block text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div className="grid grid-cols-2 divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card sm:grid-cols-4 sm:divide-x">
-        {stats.map((s) => (
-          <div key={s.label} className="px-6 py-5">
-            <p className="font-display text-4xl tabular-nums">{s.value}</p>
-            <p className="mt-1 text-[13px] text-stone-500">{s.label}</p>
-          </div>
-        ))}
-      </div>
-
+    <div className="space-y-12">
+      {/* The finding */}
       <section>
-        <Eyebrow>Priority list</Eyebrow>
-        <ol className="mt-4 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
-          {founders.map((f, i) => (
-            <li key={`${f.exit.id}-${f.id}`}>
-              <Link
-                href={`/exits/${f.exit.id}/${f.id}`}
-                className="group flex items-center gap-5 px-6 py-5 transition-colors hover:bg-stone-50/80"
-              >
-                <span className="hidden w-5 text-right text-xs text-stone-300 tabular-nums sm:block">{i + 1}</span>
-                <Avatar name={f.name} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-[15px] font-medium text-stone-900">{f.name}</span>
-                    <span className="text-[13px] text-stone-500">
-                      {f.exit.company} → {f.exit.acquirer}, {formatMonth(f.exit.announced)}
-                    </span>
-                    <ExitTier tier={f.exit.tier} />
-                  </div>
-                  <p className="mt-1 text-[13px] text-stone-600">
-                    <span className="text-stone-400">Likely free: </span>
-                    <FreeRange window={f.window} />
-                  </p>
-                </div>
-                <div className="hidden shrink-0 md:block">
-                  <ActionBadge action={f.action.key} label={f.action.label} />
-                </div>
-                <ScoreRing score={f.score} />
-                <svg
-                  aria-hidden
-                  viewBox="0 0 16 16"
-                  className="h-4 w-4 shrink-0 text-stone-300 transition-transform group-hover:translate-x-0.5 group-hover:text-stone-500"
-                >
-                  <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </Link>
-            </li>
+        <Eyebrow>Founder Radar · as of {formatDate(AS_OF)}</Eyebrow>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.1] tracking-tight text-stone-900 sm:text-5xl">
+          {freeNow.length} founders from low-profile startup sales are likely free to start again right now.
+        </h1>
+        <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-stone-600">
+          People who sell a startup usually stay with the buyer for 2–3 years, then often start again. When the sale was
+          small or undisclosed, few investors notice. This tool finds them, estimates when they&apos;re free, and ranks
+          who a seed fund should meet first.
+        </p>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {freeNow.slice(0, 3).map((f) => (
+            <Link
+              key={`${f.exit.id}-${f.id}`}
+              href={`/exits/${f.exit.id}/${f.id}`}
+              className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-card transition-colors hover:border-accent-line"
+            >
+              <p className="text-[15px] font-medium text-stone-900">{f.name}</p>
+              <p className="mt-0.5 text-[13px] text-stone-500">
+                Sold {f.exit.company} to {f.exit.acquirer}, {formatMonth(f.exit.announced)}
+              </p>
+              <p className="mt-3 text-[13px]">
+                <span className="text-stone-400">Likely free: </span>
+                <FreeRange window={f.window} />
+              </p>
+            </Link>
           ))}
-        </ol>
+        </div>
+
+        {/* Start here */}
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-dashed border-stone-300 bg-white px-5 py-3 text-[13px] text-stone-600">
+          <span>
+            <span className="font-medium text-stone-900">Intro build, small real dataset:</span> {exits.length}{" "}
+            hand-checked sales from 2021–2025 and {founders.length} founders, every fact linked to its source.
+          </span>
+          <span className="flex flex-wrap gap-x-4">
+            <Link href="/about" className={link}>
+              About this build
+            </Link>
+            {VIDEO_URL && (
+              <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                2-min video
+              </a>
+            )}
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={link}>
+              Code
+            </a>
+          </span>
+        </p>
       </section>
 
+      {/* Who to meet first */}
+      <section>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-display text-3xl tracking-tight text-stone-900">Who to meet first</h2>
+          <p className="text-[13px] text-stone-500">Click anyone to see why they rank where they do.</p>
+        </div>
+        <ol className="mt-4 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
+          {top.map((f, i) => (
+            <FounderItem key={`${f.exit.id}-${f.id}`} f={f} rank={i + 1} />
+          ))}
+        </ol>
+        {rest.length > 0 && (
+          <details className="group mt-3">
+            <summary className="cursor-pointer list-none text-center text-[13px] text-stone-500 hover:text-stone-900">
+              <span className="group-open:hidden">Show all {founders.length} founders</span>
+              <span className="hidden group-open:inline">Show fewer</span>
+            </summary>
+            <ol className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
+              {rest.map((f, i) => (
+                <FounderItem key={`${f.exit.id}-${f.id}`} f={f} rank={SHOW_FIRST + i + 1} />
+              ))}
+            </ol>
+          </details>
+        )}
+      </section>
+
+      {/* How the score works */}
       <section className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card">
-        <Eyebrow>How the score works</Eyebrow>
+        <Eyebrow>How the score works · out of 100</Eyebrow>
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PARTS.map((p) => (
             <div key={p.label}>
@@ -168,10 +120,43 @@ export default function RadarPage() {
           ))}
         </div>
         <p className="mt-5 text-[13px] leading-relaxed text-stone-500">
-          What it leaves out on purpose: age, gender, schooling, and anything not in the public coverage. It decides who
-          to look at first, not who to back.
+          It uses only facts from the news coverage, never age, gender or schooling. It decides who to look at first,
+          not who to back.
         </p>
       </section>
     </div>
+  );
+}
+
+function FounderItem({ f, rank }: { f: RadarFounder; rank: number }) {
+  return (
+    <li>
+      <Link
+        href={`/exits/${f.exit.id}/${f.id}`}
+        className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-stone-50/80 sm:gap-5 sm:px-6"
+      >
+        <span className="hidden w-5 text-right text-xs text-stone-300 tabular-nums sm:block">{rank}</span>
+        <span className="hidden sm:block">
+          <Avatar name={f.name} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="text-[15px] font-medium text-stone-900">{f.name}</span>
+            <ExitTier tier={f.exit.tier} />
+          </div>
+          <p className="mt-0.5 text-[13px] text-stone-500">
+            {f.exit.company} → {f.exit.acquirer}, {formatMonth(f.exit.announced)}
+          </p>
+          <p className="mt-0.5 text-[13px]">
+            <span className="text-stone-400">Likely free: </span>
+            <FreeRange window={f.window} />
+          </p>
+        </div>
+        <div className="hidden shrink-0 md:block">
+          <ActionBadge action={f.action.key} label={f.action.label} />
+        </div>
+        <ScoreRing score={f.score} />
+      </Link>
+    </li>
   );
 }

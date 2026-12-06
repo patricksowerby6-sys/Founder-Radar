@@ -78,7 +78,7 @@ function classify(e: Exit): Pick<ExitRow, "tier" | "tierReason"> {
     return { tier: "Headline", tierReason: `Deal over $${HEADLINE_DEAL_M}M` };
   const national = e.sources.find((s) => NATIONAL_MEDIA.includes(s.publisher));
   if (national) return { tier: "Headline", tierReason: `Covered by ${national.publisher}` };
-  return { tier: "Quiet", tierReason: "Under $50M or undisclosed, and no national coverage in our sources" };
+  return { tier: "Quiet", tierReason: "Under $50M or undisclosed, and no national press in our sources" };
 }
 
 const exits: ExitRow[] = (data.exits as Exit[]).map((e) => ({ ...e, window: freeWindow(e), ...classify(e) }));

@@ -9,12 +9,13 @@ const NAV = [
   { href: "/thesis", label: "Thesis" },
   { href: "/companies", label: "New companies" },
   { href: "/pipeline", label: "Pipeline" },
+  { href: "/about", label: "About" },
 ];
 
 // Which kind of data a page shows, so real and sample never blur.
 function dataLabel(pathname: string) {
   if (pathname.startsWith("/companies")) return { real: true, text: "Real data · ASIC" };
-  if (pathname.startsWith("/thesis")) return { real: true, text: "Real data" };
+  if (pathname.startsWith("/thesis") || pathname.startsWith("/about")) return { real: true, text: "Real data" };
   return { real: true, text: "Real data · public news" };
 }
 
@@ -34,13 +35,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-stone-200/70 bg-stone-50/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 sm:px-10">
-        <div className="flex h-full items-center gap-8">
-          <Link href="/" className="flex items-center gap-2.5">
+        <div className="flex h-full min-w-0 flex-1 items-center gap-5 sm:gap-8">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <RadarMark />
-            <span className="text-[15px] font-semibold tracking-tight whitespace-nowrap">Founder Radar</span>
+            <span className="hidden text-[15px] font-semibold tracking-tight whitespace-nowrap sm:inline">Founder Radar</span>
             <span className="hidden text-[13px] whitespace-nowrap text-stone-400 xl:inline">· Side Stage Ventures</span>
           </Link>
-          <nav className="flex h-full gap-5 overflow-x-auto text-[14px]">
+          <nav className="flex h-full min-w-0 gap-5 overflow-x-auto text-[14px] [scrollbar-width:none]">
             {NAV.map((item) => {
               const active =
                 item.href === "/"
