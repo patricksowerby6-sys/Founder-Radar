@@ -3,7 +3,7 @@ import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
 import { ExitTier, FreeRange } from "@/components/ExitBits";
 import { formatMonth } from "@/lib/exits";
 import { RADAR_WEIGHTS, getRadarFounders } from "@/lib/radar";
-import { AS_OF, formatDate } from "@/lib/scoring";
+import { AS_OF, formatDate } from "@/lib/dates";
 
 // The whole app in four steps, so each page's job is clear.
 const FLOW = [
@@ -166,11 +166,7 @@ export default function RadarPage() {
         </div>
         <p className="mt-5 text-[13px] leading-relaxed text-stone-500">
           What it leaves out on purpose: age, gender, schooling, and anything not in the public coverage. It decides who
-          to look at first, not who to back. Want to see how live signals like hiring would be scored?{" "}
-          <Link href="/demo" className="text-accent-ink underline decoration-accent-line underline-offset-4">
-            See the demo
-          </Link>
-          .
+          to look at first, not who to back.
         </p>
       </section>
     </div>

@@ -9,15 +9,13 @@ const NAV = [
   { href: "/thesis", label: "Thesis" },
   { href: "/companies", label: "New companies" },
   { href: "/pipeline", label: "Pipeline" },
-  { href: "/demo", label: "Demo" },
 ];
 
 // Which kind of data a page shows, so real and sample never blur.
 function dataLabel(pathname: string) {
-  if (pathname === "/" || pathname.startsWith("/exits")) return { real: true, text: "Real data · public news" };
   if (pathname.startsWith("/companies")) return { real: true, text: "Real data · ASIC" };
-  if (pathname.startsWith("/thesis")) return { real: false, text: "Real + sample data" };
-  return { real: false, text: "Sample data" };
+  if (pathname.startsWith("/thesis")) return { real: true, text: "Real data" };
+  return { real: true, text: "Real data · public news" };
 }
 
 function RadarMark() {
@@ -47,11 +45,9 @@ export function Header() {
               const active =
                 item.href === "/"
                   ? pathname === "/" || /^\/exits\/[^/]+\/[^/]+/.test(pathname)
-                  : item.href === "/demo"
-                    ? ["/demo", "/founder", "/scoring"].some((p) => pathname.startsWith(p))
-                    : item.href === "/exits"
-                      ? pathname === "/exits" || /^\/exits\/[^/]+\/?$/.test(pathname)
-                      : pathname.startsWith(item.href);
+                  : item.href === "/exits"
+                    ? pathname === "/exits" || /^\/exits\/[^/]+\/?$/.test(pathname)
+                    : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}

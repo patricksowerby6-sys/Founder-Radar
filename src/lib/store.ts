@@ -8,7 +8,7 @@ import type { PipelineStage } from "./types";
 
 type Overrides = Record<string, { stage?: PipelineStage; notes?: string }>;
 
-const KEY = "founder-radar:v1";
+const KEY = "founder-radar:v2"; // v1 held sample founders
 const EMPTY: Overrides = {};
 const listeners = new Set<() => void>();
 let cache: Overrides | null = null;

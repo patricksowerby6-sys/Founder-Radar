@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Badges";
 import { CompanyList } from "@/components/CompanyList";
 import { ASIC, industryOf } from "@/lib/companies";
-import { formatDate } from "@/lib/scoring";
+import { formatDate } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "New companies · Founder Radar" };
 

@@ -17,6 +17,31 @@ export type Segment = {
 
 export const SEGMENTS: Segment[] = [
   {
+    key: "repeat-founder",
+    name: "Repeat founders after a quiet exit",
+    short: "Repeat founder",
+    thesis:
+      "Someone who has already built and sold a startup knows how to do it again, and often starts again once they're free of the buyer. The ones who sold quietly get far less attention than the headline names.",
+    why: [
+      "They've done the whole journey once: building, hiring, raising and selling a company.",
+      "Their next move is fairly predictable: most stay with the buyer for 2–3 years, then leave.",
+      "Small and undisclosed sales barely make the news, so few funds track those founders.",
+    ],
+    signals: [
+      "Their stay with the buyer is ending, or they've already left",
+      "A new company registered, or early hires from their old team",
+      "Building in the same space, where they already have customers and credibility",
+    ],
+    risks: [
+      "After a good payout, some don't want to do it again, or only want to angel invest",
+      "A small exit can hide a weak business that was sold off cheaply",
+      "Our free dates are estimates; real earn-out terms are rarely public",
+    ],
+    howWeSpot:
+      "Track startup sales from public news, estimate when each founder is likely free, and rank them on the Radar.",
+    source: { href: "/exits", label: "Open Exit Radar" },
+  },
+  {
     key: "scale-up",
     name: "Ex-scale-up operators",
     short: "Ex-scale-up",
@@ -37,7 +62,8 @@ export const SEGMENTS: Segment[] = [
       "Every seed fund watches this group, so it's crowded and prices are high",
       "Many leave for a sabbatical or another big job, not a startup",
     ],
-    howWeSpot: "Departure from a known scale-up, followed by building signals, ranked on the Radar.",
+    howWeSpot:
+      "Spot people leaving a known scale-up, then watch for building signals. That needs job-change data, which mostly means LinkedIn. We don't scrape it, so this segment isn't tracked yet.",
   },
   {
     key: "industry-veteran",
@@ -61,33 +87,8 @@ export const SEGMENTS: Segment[] = [
       "A consulting business dressed up as a startup",
     ],
     howWeSpot:
-      "Departure from a large company in a traditional industry, plus AI building signals. New ASIC companies that pair an industry word with AI are flagged as possible matches.",
+      "New ASIC companies whose names pair an industry word (construction, insurance, agriculture and so on) with AI or software are flagged as possible matches. Linking them to a person needs director records, which ASIC charges for.",
     source: { href: "/companies", label: "See new companies" },
-  },
-  {
-    key: "repeat-founder",
-    name: "Repeat founders after a quiet exit",
-    short: "Repeat founder",
-    thesis:
-      "Someone who has already built and sold a startup knows how to do it again, and often starts again once they're free of the buyer. The ones who sold quietly get far less attention than the headline names.",
-    why: [
-      "They've done the whole journey once: building, hiring, raising and selling a company.",
-      "Their next move is fairly predictable: most stay with the buyer for 2–3 years, then leave.",
-      "Small and undisclosed sales barely make the news, so few funds track those founders.",
-    ],
-    signals: [
-      "Their stay with the buyer is ending, or they've already left",
-      "A new company registered, or early hires from their old team",
-      "Building in the same space, where they already have customers and credibility",
-    ],
-    risks: [
-      "After a good payout, some don't want to do it again, or only want to angel invest",
-      "A small exit can hide a weak business that was sold off cheaply",
-      "Our free dates are estimates; real earn-out terms are rarely public",
-    ],
-    howWeSpot:
-      "Track startup sales from public news, estimate when each founder is likely free, and watch for building signals once that window opens. These are real people, so we don't invent sample signals for them.",
-    source: { href: "/exits", label: "Open Exit Radar" },
   },
 ];
 

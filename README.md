@@ -2,21 +2,35 @@
 
 A prototype I built for my application to Side Stage Ventures' Investment Engineer role. It's not affiliated with or endorsed by Side Stage Ventures.
 
-It spots promising founders early, ranks them by how soon a seed fund should act, and explains every score. It watches three founder segments, set out on the Thesis page:
+It finds people who sold an Australian startup, estimates when they're likely free to start again, and ranks who a seed fund should talk to first, explaining every score. **Everything in it is real data.** I chose a small real sample over a large made-up one.
 
-- **Ex-scale-up operators:** people leaving Australia's top scale-ups (Canva, Atlassian, Airwallex and others).
-- **Industry veterans using AI:** people with 10+ years in a traditional industry (construction, insurance, agriculture, mining) building AI tools for the work they know.
-- **Repeat founders after a quiet exit:** people who sold a startup and are nearing the end of their stay with the buyer. Found on Exit Radar.
+## The pages
 
-The **Radar** (home page) ranks the real founders from Exit Radar by who to talk to first, using only facts from public coverage plus the labelled free-date estimate. Each founder has a page showing why they scored what they did. The original signal-based ranking (leaving a job, domain, waitlist, hiring) is kept as a **Demo** tab on sample founders, because those signals mostly need scraping.
+- **Radar (home):** the 39 founders named in coverage of 21 Australian startup sales (2021–2025), ranked by who to talk to first. Each founder has a page with their score breakdown, sources, what to watch for, a pipeline stage and notes.
+- **Exit Radar:** the 21 sales themselves, with a timeline of when founders are likely free, a table and a page per deal.
+- **Thesis:** three groups of people I think make great founders, and how much real data the app has for each today:
+  - **Repeat founders after a quiet exit:** tracked, on the Radar.
+  - **Industry veterans using AI:** partly tracked. New ASIC companies that pair an industry word with AI are flagged. Linking them to people needs paid director records.
+  - **Ex-scale-up operators:** not tracked yet. It needs job-change data, which mostly means LinkedIn, and I don't scrape it.
+- **New companies:** tech-sounding Australian companies registered in the last 14 days, from ASIC.
+- **Pipeline:** a board for moving Radar founders from Watching to Invested. Saved in your browser.
 
-## What's real and what's sample
+## Where the data comes from
 
-- **The Demo and Pipeline founders are fictional sample data.** Every person in `src/data/founders.json` is made up. Real companies (Canva, Atlassian and so on) appear only as their former employers.
-- **New companies are real.** The New companies page lists tech-sounding Australian companies registered in the last 14 days, from ASIC's public [Company Dataset](https://data.gov.au/data/dataset/asic-companies) (CC BY 3.0 AU).
-- **Exit Radar is real.** 21 Australian startup sales from 2021–2025, taken from public news coverage. We store facts in our own words with a link to each source, and list only founders named in that coverage. "Likely free" dates are estimates: the stated earn-out if there is one, otherwise 24–36 months after the sale.
+- **Exits and founders:** public news (Startup Daily, SmartCompany, Business News Australia, Forbes Australia and others). Facts are stored in my own words with a link to the source, never article text. Only people named in that coverage are listed. No contact details or social profiles.
+- **New companies:** ASIC's public [Company Dataset](https://data.gov.au/data/dataset/asic-companies) (CC BY 3.0 AU).
+- **Estimates are labelled.** No deal stated an earn-out, so "likely free" assumes founders stay 24–36 months after the sale. If coverage says a founder left at the deal, they count as free from that date.
 
-Every page says which kind of data it shows, so the two never blur.
+## How the Radar score works
+
+| Part | Max | How it's worked out |
+|---|---|---|
+| Timing | 50 | Full inside the likely-free window. 4 points off per month until it opens; once passed, 30 points falling by 1 a month (minimum 10) |
+| Under the radar | 20 | 20 for a quiet exit, 5 for a headline one (over $50M or national press) |
+| After the deal | 15 | 15 if coverage says they left, 10 if it doesn't say, 5 if it says they stayed on |
+| Track record | 15 | Trade sale 10, merger 7, acqui-hire 5, plus 5 for a disclosed price of $10M or more |
+
+Deliberately left out: age, gender, schooling, and anything not in the public coverage. The score decides who to look at first, not who to back.
 
 ## Run it
 
@@ -26,39 +40,18 @@ npm run dev          # then open http://localhost:3000
 npm run import:asic  # refresh the New companies list from ASIC
 ```
 
-The ASIC import queries data.gov.au in place, so it never downloads the 400 MB register. The free register lists companies, not directors, so the app doesn't link companies to founders automatically. That stays a human judgement.
-
-## How scoring works
-
-Each founder gets a score out of 100, made of five parts. Each profile shows its own breakdown, and the app's "How scoring works" page explains each part.
-
-| Part | Max | How it's worked out |
-|---|---|---|
-| Stage | 50 | How far along their most advanced signal is: hiring 50, waitlist 35, domain 25, exploring 20, raised 15, left 10 |
-| Freshness | 25 | Full on the day they reach that stage, halving every 30 days |
-| Corroboration | 10 | Half points for 2 kinds of building signal, full points for 3 or more |
-| Operator experience | 10 | Years at the scale-up, full points at 6 |
-| Warm path | 5 | Someone in our network can introduce us |
-
-Deliberately left out: age, gender, school or university, and popularity measures. The score decides who a partner looks at first, not who gets funded.
-
-"Days ago" is measured from the `asOf` date in `founders.json`.
-
 ## Where things live
 
 | File | What it does |
 |---|---|
-| `src/data/founders.json` | The sample founders |
-| `src/lib/scoring.ts` | The scoring model and recommended-action rules |
-| `src/lib/store.ts` | Saves notes and pipeline moves in your browser |
-| `scripts/import-asic.mjs` | Pulls new company registrations from ASIC |
-| `src/app/page.tsx` | Radar feed (home) |
-| `src/app/founder/[id]/page.tsx` | Founder profile with score breakdown |
-| `src/app/pipeline/page.tsx` | Pipeline board |
-| `src/app/companies/page.tsx` | New companies from ASIC |
-| `src/data/exits.json` | Startup exits 2021–2025, facts and sources |
+| `src/data/exits.json` | Startup exits 2021–2025: facts, founders and sources |
 | `src/lib/exits.ts` | Free-date estimates and Headline/Quiet rules |
-| `src/app/exits/` | Exit Radar: timeline, table and deal pages |
-| `src/app/scoring/page.tsx` | How scoring works |
-| `src/lib/segments.ts` | The founder segments: thesis, signals and risks |
+| `src/lib/radar.ts` | The Radar score and next-step rules |
+| `src/app/page.tsx` | Radar (home) |
+| `src/app/exits/` | Exit Radar, deal pages and founder pages |
+| `src/lib/segments.ts` | The thesis segments |
 | `src/app/thesis/page.tsx` | Thesis page |
+| `scripts/import-asic.mjs` | Pulls new company registrations from ASIC |
+| `src/app/companies/page.tsx` | New companies |
+| `src/app/pipeline/page.tsx` | Pipeline board |
+| `src/lib/store.ts` | Saves pipeline stages and notes in your browser |

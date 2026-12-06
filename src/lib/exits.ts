@@ -1,5 +1,5 @@
 import data from "@/data/exits.json";
-import { AS_OF } from "@/lib/scoring";
+import { AS_OF } from "@/lib/dates";
 
 // ── Exit Radar ─────────────────────────────────────────────────────────────
 // Founders who sold a startup often start again once they're free of the buyer.

@@ -6,15 +6,16 @@ import Link from "next/link";
 import { ActionBadge, Eyebrow, ScoreRing } from "@/components/Badges";
 import { StageSelect } from "@/components/FounderControls";
 import { COLUMNS, STAGE_LABELS } from "@/lib/pipeline";
-import { getFounders } from "@/lib/scoring";
+import { getRadarFounders } from "@/lib/radar";
 import { resetAll, useOverrides } from "@/lib/store";
 
 export default function PipelinePage() {
   const overrides = useOverrides();
-  const founders = getFounders().map((f) => ({
-    ...f,
-    stage: overrides[f.id]?.stage ?? f.pipelineStage,
-  }));
+  // Everyone starts in Watching. Stages and notes you set are saved in this browser.
+  const founders = getRadarFounders().map((f) => {
+    const key = `${f.exit.id}/${f.id}`;
+    return { ...f, key, stage: overrides[key]?.stage ?? ("watching" as const) };
+  });
 
   return (
     <div className="space-y-10">
@@ -23,16 +24,17 @@ export default function PipelinePage() {
           <Eyebrow>Deal flow</Eyebrow>
           <h1 className="mt-2 font-display text-5xl tracking-tight">Pipeline</h1>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-stone-500">
-            Move founders between stages with the menu on each card.
+            Every founder from the Radar starts in Watching, highest score first. Move them along with the menu on each
+            card. Your changes are saved in this browser only.
           </p>
         </div>
         <button
           onClick={() => {
-            if (confirm("Reset all stages and notes to the sample data?")) resetAll();
+            if (confirm("Move everyone back to Watching and clear all notes?")) resetAll();
           }}
           className="text-[13px] text-stone-400 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-900"
         >
-          Reset to sample data
+          Reset board
         </button>
       </div>
 
@@ -50,23 +52,25 @@ export default function PipelinePage() {
               <div className="space-y-2.5">
                 {items.map((f) => (
                   <article
-                    key={f.id}
+                    key={f.key}
                     className="rounded-xl border border-stone-200/80 bg-white p-4 shadow-card transition-shadow hover:shadow-lift"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <Link
-                          href={`/founder/${f.id}`}
+                          href={`/exits/${f.exit.id}/${f.id}`}
                           className="block truncate text-sm font-medium text-stone-900 hover:text-accent-ink"
                         >
                           {f.name}
                         </Link>
-                        <p className="mt-0.5 truncate text-xs text-stone-500">ex-{f.formerCompany}</p>
+                        <p className="mt-0.5 truncate text-xs text-stone-500">
+                          {f.exit.company} → {f.exit.acquirer}
+                        </p>
                       </div>
                       <ScoreRing score={f.score} />
                     </div>
                     <div className="mt-3">
-                      <ActionBadge action={f.action.key} label={f.action.short} />
+                      <ActionBadge action={f.action.key} label={f.action.label} />
                     </div>
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
                       {col.stages.length > 1 ? (
@@ -80,7 +84,7 @@ export default function PipelinePage() {
                       ) : (
                         <span className="text-xs text-stone-400">Stage</span>
                       )}
-                      <StageSelect id={f.id} defaultStage={f.pipelineStage} compact />
+                      <StageSelect id={f.key} defaultStage="watching" compact />
                     </div>
                   </article>
                 ))}

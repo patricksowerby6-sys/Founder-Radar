@@ -12,7 +12,7 @@ import {
   quarterOf,
 } from "@/lib/exits";
 import { slugify } from "@/lib/radar";
-import { formatDate, AS_OF } from "@/lib/scoring";
+import { formatDate, AS_OF } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Exit Radar · Founder Radar" };
 

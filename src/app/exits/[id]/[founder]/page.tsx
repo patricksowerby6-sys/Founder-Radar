@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
 import { ExitTier, FreeRange } from "@/components/ExitBits";
+import { NotesField, StageSelect } from "@/components/FounderControls";
 import { DEFAULT_STAY_MONTHS, formatMonth } from "@/lib/exits";
 import { getRadarFounder, getRadarFounders } from "@/lib/radar";
 
@@ -112,6 +113,13 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
           </section>
 
           <section className={card}>
+            <Eyebrow>Your notes</Eyebrow>
+            <div className="mt-3">
+              <NotesField id={`${e.id}/${f.id}`} />
+            </div>
+          </section>
+
+          <section className={card}>
             <Eyebrow>What to watch for</Eyebrow>
             <ul className="mt-4 space-y-4">
               {watch.map((w) => (
@@ -132,6 +140,13 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
         </div>
 
         <aside className="space-y-6">
+          <section className={card}>
+            <Eyebrow>Pipeline stage</Eyebrow>
+            <div className="mt-3">
+              <StageSelect id={`${e.id}/${f.id}`} defaultStage="watching" />
+            </div>
+          </section>
+
           <section className={card}>
             <Eyebrow>Likely free</Eyebrow>
             <p className="mt-3 text-[16px]">

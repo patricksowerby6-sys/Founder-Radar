@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import { abnLookupUrl, displayName, formatAcn, industryOf, type NewCompany } from "@/lib/companies";
-import { formatDate } from "@/lib/scoring";
+import { formatDate } from "@/lib/dates";
 
 // Special filter: tech companies whose names also name a traditional industry.
 const THESIS = "thesis-match";

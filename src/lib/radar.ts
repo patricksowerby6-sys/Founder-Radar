@@ -1,5 +1,5 @@
 import type { ActionKey } from "@/lib/types";
-import { AS_OF } from "@/lib/scoring";
+import { AS_OF } from "@/lib/dates";
 import { type FounderRow, getExitFounders } from "@/lib/exits";
 
 // ── The real Radar ─────────────────────────────────────────────────────────

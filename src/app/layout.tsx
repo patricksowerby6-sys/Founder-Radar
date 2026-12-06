@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-stone-200/70">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-xs text-stone-400 sm:px-10">
             <span>Prototype for a Side Stage Ventures application · Not affiliated</span>
-            <span>Radar and Exit Radar use public news, with sources. New companies are from ASIC (CC BY 3.0 AU). Demo and Pipeline founders are fictional.</span>
+            <span>All data is real: founders and deals from public news (sources on every page), new companies from ASIC (CC BY 3.0 AU).</span>
           </div>
         </footer>
       </body>
