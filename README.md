@@ -2,7 +2,10 @@
 
 A prototype I built for my application to Side Stage Ventures' Investment Engineer role. It's not affiliated with or endorsed by Side Stage Ventures.
 
-It spots founders leaving top Australian scale-ups early, ranks them by how soon a seed fund should act, and explains every score.
+It spots promising founders early, ranks them by how soon a seed fund should act, and explains every score. It watches two founder segments, set out on the Thesis page:
+
+- **Ex-scale-up operators:** people leaving Australia's top scale-ups (Canva, Atlassian, Airwallex and others).
+- **Industry veterans using AI:** people with 10+ years in a traditional industry (construction, insurance, agriculture, mining) building AI tools for the work they know.
 
 ## What's real and what's sample
 
@@ -50,3 +53,5 @@ Deliberately left out: age, gender, school or university, and popularity measure
 | `src/app/pipeline/page.tsx` | Pipeline board |
 | `src/app/companies/page.tsx` | New companies from ASIC |
 | `src/app/scoring/page.tsx` | How scoring works |
+| `src/lib/segments.ts` | The founder segments: thesis, signals and risks |
+| `src/app/thesis/page.tsx` | Thesis page |
