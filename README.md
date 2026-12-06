@@ -8,11 +8,11 @@ It spots promising founders early, ranks them by how soon a seed fund should act
 - **Industry veterans using AI:** people with 10+ years in a traditional industry (construction, insurance, agriculture, mining) building AI tools for the work they know.
 - **Repeat founders after a quiet exit:** people who sold a startup and are nearing the end of their stay with the buyer. Found on Exit Radar.
 
-The Radar home page explains how the pages fit together: decide who to look for (Thesis), find them early (Exit Radar, New companies), rank who to call first (Radar), then track the conversation (Pipeline).
+The **Radar** (home page) ranks the real founders from Exit Radar by who to talk to first, using only facts from public coverage plus the labelled free-date estimate. Each founder has a page showing why they scored what they did. The original signal-based ranking (leaving a job, domain, waitlist, hiring) is kept as a **Demo** tab on sample founders, because those signals mostly need scraping.
 
 ## What's real and what's sample
 
-- **Founders are fictional sample data.** Every person in `src/data/founders.json` is made up. Real companies (Canva, Atlassian and so on) appear only as their former employers.
+- **The Demo and Pipeline founders are fictional sample data.** Every person in `src/data/founders.json` is made up. Real companies (Canva, Atlassian and so on) appear only as their former employers.
 - **New companies are real.** The New companies page lists tech-sounding Australian companies registered in the last 14 days, from ASIC's public [Company Dataset](https://data.gov.au/data/dataset/asic-companies) (CC BY 3.0 AU).
 - **Exit Radar is real.** 21 Australian startup sales from 2021–2025, taken from public news coverage. We store facts in our own words with a link to each source, and list only founders named in that coverage. "Likely free" dates are estimates: the stated earn-out if there is one, otherwise 24–36 months after the sale.
 

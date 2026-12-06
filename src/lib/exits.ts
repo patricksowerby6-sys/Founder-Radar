@@ -8,7 +8,7 @@ import { AS_OF } from "@/lib/scoring";
 
 export type DealType = "trade sale" | "acqui-hire" | "merger";
 
-export type ExitFounder = { name: string; note?: string; leftAtDeal?: boolean };
+export type ExitFounder = { name: string; note?: string; leftAtDeal?: boolean; stayed?: boolean };
 export type Source = { publisher: string; title: string; url: string };
 
 export type Exit = {

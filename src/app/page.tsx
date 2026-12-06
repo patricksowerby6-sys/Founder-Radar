@@ -1,72 +1,83 @@
 import Link from "next/link";
-import { ACTION_ORDER, ActionBadge, Avatar, Eyebrow, ScoreRing, SegmentTag } from "@/components/Badges";
-import { AS_OF, SIGNAL_LABELS, formatDate, getFounders, relativeDate } from "@/lib/scoring";
+import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
+import { ExitTier, FreeRange } from "@/components/ExitBits";
+import { formatMonth } from "@/lib/exits";
+import { RADAR_WEIGHTS, getRadarFounders } from "@/lib/radar";
+import { AS_OF, formatDate } from "@/lib/scoring";
 
 // The whole app in four steps, so each page's job is clear.
 const FLOW = [
   {
     title: "Decide who to look for",
-    body: "Three kinds of people we think make great founders: ex-scale-up operators, industry veterans using AI, and repeat founders.",
+    body: "Three kinds of people we think make great founders. This Radar covers repeat founders, using real data.",
     links: [{ href: "/thesis", label: "Thesis" }],
   },
   {
-    title: "Find them early",
-    body: "Real public data: startup sales show when past founders are likely free, and new ASIC registrations show new companies.",
-    links: [
-      { href: "/exits", label: "Exit Radar" },
-      { href: "/companies", label: "New companies" },
-    ],
+    title: "Find them",
+    body: "Australian startup sales from 2021 to 2025, from public news, with an estimate of when each founder is free.",
+    links: [{ href: "/exits", label: "Exit Radar" }],
   },
   {
     title: "Rank who to call first",
-    body: "Once someone shows signs of building (leaving, a domain, a waitlist, hiring), they land here with a score that explains itself.",
-    links: [{ href: "/scoring", label: "How scoring works" }],
+    body: "This page. Every real founder, scored on facts from the coverage, with the reasons shown.",
+    links: [],
   },
   {
-    title: "Track the conversation",
-    body: "Move founders from watching to meeting to investing, with notes.",
-    links: [{ href: "/pipeline", label: "Pipeline" }],
+    title: "Check if they've started",
+    body: "A new company is the clearest sign. New ASIC registrations are the place to look.",
+    links: [{ href: "/companies", label: "New companies" }],
   },
 ];
 
-// Radar (home): every founder, highest priority first.
-export default function RadarPage() {
-  const founders = getFounders();
-  const actNow = founders.filter((f) => f.action.key === "priority" || f.action.key === "coffee").length;
-  const warm = founders.filter((f) => f.warmPath).length;
+const PARTS = [
+  {
+    label: "Timing",
+    max: RADAR_WEIGHTS.timing,
+    what: "Full points inside the likely-free window. Fewer the further away it is, or the longer it's passed.",
+  },
+  {
+    label: "Under the radar",
+    max: RADAR_WEIGHTS.quiet,
+    what: "Quiet exits score higher, because fewer funds are watching.",
+  },
+  {
+    label: "After the deal",
+    max: RADAR_WEIGHTS.stay,
+    what: "Higher if coverage says they left, lower if it says they stayed on.",
+  },
+  {
+    label: "Track record",
+    max: RADAR_WEIGHTS.record,
+    what: "A trade sale beats a merger or acqui-hire, plus 5 for a disclosed price of $10M or more.",
+  },
+];
 
-  // One example of each action, in urgency order, for the legend.
-  const legend = ACTION_ORDER.map((key) => founders.find((f) => f.action.key === key)?.action).filter(
-    (a) => a !== undefined,
-  );
+// Radar (home): real founders from Exit Radar, ranked by who to talk to first.
+export default function RadarPage() {
+  const founders = getRadarFounders();
+  const openNow = founders.filter((f) => f.window.status === "open").length;
+  const soon = founders.filter((f) => f.action.key === "coffee").length;
+  const quiet = founders.filter((f) => f.exit.tier === "Quiet").length;
 
   const stats = [
-    { label: "Founders tracked", value: founders.length },
-    { label: "Act this week", value: actNow },
-    { label: "With a warm path", value: warm },
+    { label: "Real founders ranked", value: founders.length },
+    { label: "Likely free now", value: openNow },
+    { label: "Free within six months", value: soon },
+    { label: "From quiet exits", value: quiet },
   ];
 
   return (
     <div className="space-y-10">
-      {/* Title */}
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <Eyebrow>As of {formatDate(AS_OF)}</Eyebrow>
-          <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Radar</h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-stone-500">
-            The shortlist. People who look like they&apos;re starting something, ranked by how soon we should reach
-            out. Founders on this page are sample data.
-          </p>
-        </div>
-        <Link
-          href="/scoring"
-          className="text-[13px] text-stone-500 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-900"
-        >
-          How scoring works
-        </Link>
+      <div>
+        <Eyebrow>Estimates as of {formatDate(AS_OF)}</Eyebrow>
+        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Radar</h1>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-stone-500">
+          Real founders who sold an Australian startup between 2021 and 2025, ranked by who to talk to first. Every
+          score uses only facts from public news and an estimate of when they&apos;re free. Nothing about them is made
+          up.
+        </p>
       </div>
 
-      {/* How the pages fit together */}
       <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6">
         <Eyebrow>How it fits together</Eyebrow>
         <ol className="mt-4 grid gap-5 text-[14px] leading-relaxed text-stone-700 md:grid-cols-4">
@@ -77,24 +88,21 @@ export default function RadarPage() {
                 {step.title}
               </p>
               <p className="mt-1">{step.body}</p>
-              <p className="mt-1.5 flex flex-wrap gap-x-3">
-                {step.links.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent"
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-              </p>
+              {step.links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="mt-1.5 inline-block text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent"
+                >
+                  {l.label}
+                </Link>
+              ))}
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Summary */}
-      <div className="grid grid-cols-3 divide-x divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card">
+      <div className="grid grid-cols-2 divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card sm:grid-cols-4 sm:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="px-6 py-5">
             <p className="font-display text-4xl tabular-nums">{s.value}</p>
@@ -103,22 +111,13 @@ export default function RadarPage() {
         ))}
       </div>
 
-      {/* Feed */}
       <section>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <Eyebrow>Priority feed</Eyebrow>
-          <div className="flex flex-wrap gap-1.5">
-            {legend.map((a) => (
-              <ActionBadge key={a.key} action={a.key} label={a.label} />
-            ))}
-          </div>
-        </div>
-
-        <ol className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
+        <Eyebrow>Priority list</Eyebrow>
+        <ol className="mt-4 divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
           {founders.map((f, i) => (
-            <li key={f.id}>
+            <li key={`${f.exit.id}-${f.id}`}>
               <Link
-                href={`/founder/${f.id}`}
+                href={`/exits/${f.exit.id}/${f.id}`}
                 className="group flex items-center gap-5 px-6 py-5 transition-colors hover:bg-stone-50/80"
               >
                 <span className="hidden w-5 text-right text-xs text-stone-300 tabular-nums sm:block">{i + 1}</span>
@@ -127,14 +126,13 @@ export default function RadarPage() {
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-[15px] font-medium text-stone-900">{f.name}</span>
                     <span className="text-[13px] text-stone-500">
-                      ex-{f.formerCompany} · {f.role}
+                      {f.exit.company} → {f.exit.acquirer}, {formatMonth(f.exit.announced)}
                     </span>
-                    <SegmentTag segment={f.segment} />
+                    <ExitTier tier={f.exit.tier} />
                   </div>
-                  <p className="mt-1 truncate text-[13px] text-stone-600">
-                    <span className="text-stone-400">{SIGNAL_LABELS[f.latestSignal.type]} · </span>
-                    {f.latestSignal.detail}
-                    <span className="text-stone-400"> · {relativeDate(f.latestSignal.date)}</span>
+                  <p className="mt-1 text-[13px] text-stone-600">
+                    <span className="text-stone-400">Likely free: </span>
+                    <FreeRange window={f.window} />
                   </p>
                 </div>
                 <div className="hidden shrink-0 md:block">
@@ -152,6 +150,28 @@ export default function RadarPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card">
+        <Eyebrow>How the score works</Eyebrow>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PARTS.map((p) => (
+            <div key={p.label}>
+              <p className="text-[14px] font-medium text-stone-900">
+                {p.label} <span className="font-normal text-stone-400">· up to {p.max}</span>
+              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-stone-600">{p.what}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 text-[13px] leading-relaxed text-stone-500">
+          What it leaves out on purpose: age, gender, schooling, and anything not in the public coverage. It decides who
+          to look at first, not who to back. Want to see how live signals like hiring would be scored?{" "}
+          <Link href="/demo" className="text-accent-ink underline decoration-accent-line underline-offset-4">
+            See the demo
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

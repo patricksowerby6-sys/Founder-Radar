@@ -10,7 +10,7 @@ import {
 } from "@/lib/scoring";
 import type { SignalType } from "@/lib/types";
 
-export const metadata: Metadata = { title: "How scoring works · Founder Radar" };
+export const metadata: Metadata = { title: "Demo scoring · Founder Radar" };
 
 const card = "rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card";
 
@@ -55,8 +55,8 @@ export default function ScoringPage() {
   return (
     <div className="max-w-3xl space-y-10">
       <div>
-        <Eyebrow>Methodology</Eyebrow>
-        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">How scoring works</h1>
+        <Eyebrow>Demo · sample data</Eyebrow>
+        <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">How the demo scoring works</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-stone-500">
           Every founder gets a score out of 100, made of five parts. Each profile shows its own breakdown, so you can
           see exactly why someone ranks where they do, and disagree with it.
@@ -125,13 +125,13 @@ export default function ScoringPage() {
       </section>
 
       <Link
-        href="/"
+        href="/demo"
         className="inline-flex items-center gap-1.5 text-[13px] text-stone-500 transition-colors hover:text-stone-900"
       >
         <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5">
           <path d="M10 4 6 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
-        Back to Radar
+        Back to Demo
       </Link>
     </div>
   );

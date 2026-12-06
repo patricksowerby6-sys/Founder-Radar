@@ -89,17 +89,25 @@ export default function ThesisPage() {
 
             {inSegment.length === 0 && seg.key === "repeat-founder" && (
               <Link
-                href="/exits"
+                href="/"
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200/80 bg-white px-6 py-5 shadow-card transition-colors hover:bg-stone-50/80"
               >
                 <span className="text-[14px] text-stone-700">
                   <span className="font-medium text-stone-900">{exitFounders.length} real founders</span> from{" "}
                   {getExits().length} startup sales, <span className="font-medium text-stone-900">{openNow} likely free now</span>.
                 </span>
-                <span className="text-[13px] text-accent-ink">Exit Radar →</span>
+                <span className="text-[13px] text-accent-ink">Ranked on the Radar →</span>
               </Link>
             )}
 
+            {inSegment.length > 0 && (
+            <p className="text-[12px] text-stone-500">
+              Sample founders, to show how this segment would be tracked.{" "}
+              <Link href="/demo" className="underline decoration-stone-300 underline-offset-4">
+                See the demo
+              </Link>
+            </p>
+            )}
             {inSegment.length > 0 && (
             <ol className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
               {inSegment.map((f) => (

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Eyebrow } from "@/components/Badges";
 import { ExitTier, FreeRange } from "@/components/ExitBits";
+import { slugify } from "@/lib/radar";
 import { DEFAULT_STAY_MONTHS, formatMonth, freeWindow, getExit, getExits } from "@/lib/exits";
 
 export function generateStaticParams() {
@@ -75,7 +76,9 @@ async function ExitDetail({ params }: { params: Promise<{ id: string }> }) {
               {e.founders.map((f) => (
                 <li key={f.name} className="flex flex-wrap items-start justify-between gap-3 py-3">
                   <div>
-                    <p className="font-medium text-stone-900">{f.name}</p>
+                    <Link href={`/exits/${e.id}/${slugify(f.name)}`} className="font-medium text-stone-900 hover:text-accent-ink">
+                      {f.name}
+                    </Link>
                     {f.note && <p className="text-[13px] text-stone-500">{f.note}</p>}
                   </div>
                   <div className="text-right text-[13px]">

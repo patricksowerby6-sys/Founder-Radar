@@ -11,6 +11,7 @@ import {
   getExits,
   quarterOf,
 } from "@/lib/exits";
+import { slugify } from "@/lib/radar";
 import { formatDate, AS_OF } from "@/lib/scoring";
 
 export const metadata: Metadata = { title: "Exit Radar · Founder Radar" };
@@ -55,12 +56,11 @@ export default function ExitsPage() {
           <Link href="/thesis#repeat-founder" className={link}>
             repeat-founder
           </Link>{" "}
-          part of our thesis comes from. It tells us <em>when</em> to watch someone. When a founder whose window is
-          open shows a building signal, such as a new company or early hires, they move onto the{" "}
+          part of our thesis comes from. This page shows the deals. The{" "}
           <Link href="/" className={link}>
             Radar
           </Link>{" "}
-          and get a score.
+          ranks every founder named here by who to talk to first.
         </p>
       </div>
 
@@ -199,8 +199,10 @@ function TimelineGroup({
         {founders.map((f) => (
           <li key={`${f.exit.id}-${f.name}`} className="flex items-start justify-between gap-3 text-[13px]">
             <div>
-              <p className="font-medium text-stone-900">{f.name}</p>
-              <Link href={`/exits/${f.exit.id}`} className="text-[12px] text-stone-500 hover:text-accent-ink">
+              <Link href={`/exits/${f.exit.id}/${slugify(f.name)}`} className="font-medium text-stone-900 hover:text-accent-ink">
+                {f.name}
+              </Link>
+              <Link href={`/exits/${f.exit.id}`} className="block text-[12px] text-stone-500 hover:text-accent-ink">
                 {f.exit.company} → {f.exit.acquirer}
               </Link>
             </div>
