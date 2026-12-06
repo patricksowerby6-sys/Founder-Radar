@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
+import { ActionBadge, Avatar, Eyebrow, ScoreRing, SegmentTag } from "@/components/Badges";
 import { NotesField, StageSelect } from "@/components/FounderControls";
 import { SIGNAL_LABELS, formatDate, getFounder, getFounders, relativeDate } from "@/lib/scoring";
 
@@ -91,8 +91,11 @@ async function FounderProfile({ params }: { params: Promise<{ id: string }> }) {
           <Avatar name={f.name} size="lg" />
           <div>
             <h1 className="font-display text-5xl leading-none tracking-tight">{f.name}</h1>
-            <p className="mt-2.5 text-[15px] text-stone-500">
+            <p className="mt-2.5 flex flex-wrap items-center gap-2 text-[15px] text-stone-500">
               {f.role}, ex-{f.formerCompany}
+              <Link href={`/thesis#${f.segment}`}>
+                <SegmentTag segment={f.segment} />
+              </Link>
             </p>
           </div>
         </div>

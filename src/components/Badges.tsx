@@ -1,4 +1,5 @@
-import type { ActionKey } from "@/lib/types";
+import { SEGMENT_BY_KEY } from "@/lib/segments";
+import type { ActionKey, SegmentKey } from "@/lib/types";
 
 // One badge shape for every action. Urgency is shown by how much accent is
 // used: solid accent → tinted → outlined → neutral.
@@ -111,5 +112,19 @@ export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md"
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-[11px] font-medium tracking-[0.14em] text-stone-400 uppercase">{children}</p>
+  );
+}
+
+// Small label for a founder's thesis segment. Industry veterans get the accent
+// so the newer, less-watched segment stands out.
+export function SegmentTag({ segment }: { segment: SegmentKey }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium ${
+        segment === "industry-veteran" ? "bg-accent-soft text-accent-ink" : "bg-stone-100 text-stone-600"
+      }`}
+    >
+      {SEGMENT_BY_KEY[segment].short}
+    </span>
   );
 }

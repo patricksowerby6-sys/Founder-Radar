@@ -36,6 +36,24 @@ export function displayName(asicName: string) {
     .join(" ");
 }
 
+// Thesis match: a tech-looking company whose name also names a traditional
+// industry is a possible "industry veteran using AI" startup (see /thesis).
+// Name-only, so it's a prompt to look closer, not a conclusion.
+const INDUSTRIES: { label: string; pattern: RegExp }[] = [
+  { label: "Construction", pattern: /\b(CONSTRUCT\w*|BUILD\w*|PROPERTY|PROPTECH)\b/ },
+  { label: "Insurance", pattern: /\b(CLAIMS?|INSUR\w*)\b/ },
+  { label: "Agriculture", pattern: /\b(AGRI\w*|AGTECH|FARM\w*|CROP\w*|PADDOCK)\b/ },
+  { label: "Mining & energy", pattern: /\b(MINING|MINERALS?|ENERGY)\b/ },
+  { label: "Health", pattern: /\b(HEALTH\w*|MEDICAL|CLINIC\w*|CARE)\b/ },
+  { label: "Legal & finance", pattern: /\b(LEGAL|LAW|COMPLIANCE|FINANCE|ACCOUNT\w*|PAYROLL)\b/ },
+  { label: "Logistics", pattern: /\b(LOGISTIC\w*|FREIGHT|TRANSPORT|FLEET|SUPPLY)\b/ },
+  { label: "Industry", pattern: /\b(ENGINEERING|MANUFACTUR\w*|EDUCATION|TRADES?)\b/ },
+];
+
+export function industryOf(asicName: string): string | null {
+  return INDUSTRIES.find((i) => i.pattern.test(asicName))?.label ?? null;
+}
+
 // Public ABN Lookup page for a company (free, no login).
 export function abnLookupUrl(abn: string) {
   return `https://abr.business.gov.au/ABN/View?abn=${abn}`;

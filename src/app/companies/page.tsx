@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Badges";
 import { CompanyList } from "@/components/CompanyList";
-import { ASIC } from "@/lib/companies";
+import { ASIC, industryOf } from "@/lib/companies";
 import { formatDate } from "@/lib/scoring";
 
 export const metadata: Metadata = { title: "New companies · Founder Radar" };
@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: "New companies · Founder Radar" };
 // New companies: real registrations from ASIC, filtered to tech-looking names.
 export default function CompaniesPage() {
   const { companies, window, totalRegistered, rules, source } = ASIC;
-  const ai = companies.filter((c) => c.matched.includes("AI")).length;
+  const thesisMatches = companies.filter((c) => industryOf(c.name)).length;
 
   const stats = [
     { label: "New companies registered", value: totalRegistered.toLocaleString("en-AU") },
     { label: "Look like tech startups", value: companies.length },
-    { label: "Mention AI in the name", value: ai },
+    { label: "Match our industry-veteran thesis", value: thesisMatches },
   ];
 
   return (

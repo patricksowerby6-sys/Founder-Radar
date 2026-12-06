@@ -4,13 +4,17 @@
 // filter buttons respond instantly; the data itself is baked in at build time.
 
 import { useState } from "react";
-import { abnLookupUrl, displayName, formatAcn, type NewCompany } from "@/lib/companies";
+import { abnLookupUrl, displayName, formatAcn, industryOf, type NewCompany } from "@/lib/companies";
 import { formatDate } from "@/lib/scoring";
+
+// Special filter: tech companies whose names also name a traditional industry.
+const THESIS = "thesis-match";
 
 export function CompanyList({ companies, rules }: { companies: NewCompany[]; rules: string[] }) {
   const [rule, setRule] = useState<string | null>(null);
-  const shown = rule ? companies.filter((c) => c.matched.includes(rule)) : companies;
-  const count = (r: string) => companies.filter((c) => c.matched.includes(r)).length;
+  const matches = (c: NewCompany, r: string) => (r === THESIS ? industryOf(c.name) !== null : c.matched.includes(r));
+  const shown = rule ? companies.filter((c) => matches(c, rule)) : companies;
+  const count = (r: string) => companies.filter((c) => matches(c, r)).length;
 
   const chip = (active: boolean) =>
     `rounded-full px-3 py-1 text-[12px] font-medium ring-1 ring-inset transition-colors ${
@@ -25,6 +29,16 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
         <button type="button" className={chip(rule === null)} aria-pressed={rule === null} onClick={() => setRule(null)}>
           All <span className="tabular-nums opacity-70">{companies.length}</span>
         </button>
+        <button
+          type="button"
+          className={chip(rule === THESIS)}
+          aria-pressed={rule === THESIS}
+          onClick={() => setRule(THESIS)}
+          title="Tech companies whose name also names a traditional industry: possible industry veterans using AI"
+        >
+          ★ Thesis match <span className="tabular-nums opacity-70">{count(THESIS)}</span>
+        </button>
+        <span className="mx-1 w-px self-stretch bg-stone-200" aria-hidden />
         {rules.map((r) => (
           <button key={r} type="button" className={chip(rule === r)} aria-pressed={rule === r} onClick={() => setRule(r)}>
             {r} <span className="tabular-nums opacity-70">{count(r)}</span>
@@ -45,6 +59,11 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
               </p>
             </div>
             <div className="flex flex-wrap gap-1">
+              {industryOf(c.name) && (
+                <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent-ink">
+                  ★ {industryOf(c.name)}
+                </span>
+              )}
               {c.matched.map((m) => (
                 <span key={m} className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-600">
                   {m}

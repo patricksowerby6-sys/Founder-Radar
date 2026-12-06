@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ACTION_ORDER, ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
+import { ACTION_ORDER, ActionBadge, Avatar, Eyebrow, ScoreRing, SegmentTag } from "@/components/Badges";
 import { AS_OF, SIGNAL_LABELS, formatDate, getFounders, relativeDate } from "@/lib/scoring";
 
 // Radar (home): every founder, highest priority first.
@@ -27,7 +27,11 @@ export default function RadarPage() {
           <Eyebrow>As of {formatDate(AS_OF)}</Eyebrow>
           <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Radar</h1>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-stone-500">
-            Founders leaving Australia&apos;s top scale-ups, ranked by how soon we should act.
+            Founders from the segments in our{" "}
+            <Link href="/thesis" className="underline decoration-stone-300 underline-offset-4 hover:text-stone-900">
+              thesis
+            </Link>
+            , ranked by how soon we should act.
           </p>
         </div>
         <Link
@@ -74,6 +78,7 @@ export default function RadarPage() {
                     <span className="text-[13px] text-stone-500">
                       ex-{f.formerCompany} · {f.role}
                     </span>
+                    <SegmentTag segment={f.segment} />
                   </div>
                   <p className="mt-1 truncate text-[13px] text-stone-600">
                     <span className="text-stone-400">{SIGNAL_LABELS[f.latestSignal.type]} · </span>
