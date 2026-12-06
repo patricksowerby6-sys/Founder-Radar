@@ -2,6 +2,33 @@ import Link from "next/link";
 import { ACTION_ORDER, ActionBadge, Avatar, Eyebrow, ScoreRing, SegmentTag } from "@/components/Badges";
 import { AS_OF, SIGNAL_LABELS, formatDate, getFounders, relativeDate } from "@/lib/scoring";
 
+// The whole app in four steps, so each page's job is clear.
+const FLOW = [
+  {
+    title: "Decide who to look for",
+    body: "Three kinds of people we think make great founders: ex-scale-up operators, industry veterans using AI, and repeat founders.",
+    links: [{ href: "/thesis", label: "Thesis" }],
+  },
+  {
+    title: "Find them early",
+    body: "Real public data: startup sales show when past founders are likely free, and new ASIC registrations show new companies.",
+    links: [
+      { href: "/exits", label: "Exit Radar" },
+      { href: "/companies", label: "New companies" },
+    ],
+  },
+  {
+    title: "Rank who to call first",
+    body: "Once someone shows signs of building (leaving, a domain, a waitlist, hiring), they land here with a score that explains itself.",
+    links: [{ href: "/scoring", label: "How scoring works" }],
+  },
+  {
+    title: "Track the conversation",
+    body: "Move founders from watching to meeting to investing, with notes.",
+    links: [{ href: "/pipeline", label: "Pipeline" }],
+  },
+];
+
 // Radar (home): every founder, highest priority first.
 export default function RadarPage() {
   const founders = getFounders();
@@ -26,12 +53,9 @@ export default function RadarPage() {
         <div>
           <Eyebrow>As of {formatDate(AS_OF)}</Eyebrow>
           <h1 className="mt-2 font-display text-5xl tracking-tight text-stone-900">Radar</h1>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-stone-500">
-            Founders from the segments in our{" "}
-            <Link href="/thesis" className="underline decoration-stone-300 underline-offset-4 hover:text-stone-900">
-              thesis
-            </Link>
-            , ranked by how soon we should act.
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-stone-500">
+            The shortlist. People who look like they&apos;re starting something, ranked by how soon we should reach
+            out. Founders on this page are sample data.
           </p>
         </div>
         <Link
@@ -41,6 +65,33 @@ export default function RadarPage() {
           How scoring works
         </Link>
       </div>
+
+      {/* How the pages fit together */}
+      <section className="rounded-2xl border border-accent-line/70 bg-accent-soft/60 p-6">
+        <Eyebrow>How it fits together</Eyebrow>
+        <ol className="mt-4 grid gap-5 text-[14px] leading-relaxed text-stone-700 md:grid-cols-4">
+          {FLOW.map((step, i) => (
+            <li key={step.title}>
+              <p className="font-medium text-stone-900">
+                <span className="mr-1.5 text-accent-ink tabular-nums">{i + 1}.</span>
+                {step.title}
+              </p>
+              <p className="mt-1">{step.body}</p>
+              <p className="mt-1.5 flex flex-wrap gap-x-3">
+                {step.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="text-accent-ink underline decoration-accent-line underline-offset-4 hover:decoration-accent"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {/* Summary */}
       <div className="grid grid-cols-3 divide-x divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card">

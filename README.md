@@ -2,10 +2,13 @@
 
 A prototype I built for my application to Side Stage Ventures' Investment Engineer role. It's not affiliated with or endorsed by Side Stage Ventures.
 
-It spots promising founders early, ranks them by how soon a seed fund should act, and explains every score. It watches two founder segments, set out on the Thesis page:
+It spots promising founders early, ranks them by how soon a seed fund should act, and explains every score. It watches three founder segments, set out on the Thesis page:
 
 - **Ex-scale-up operators:** people leaving Australia's top scale-ups (Canva, Atlassian, Airwallex and others).
 - **Industry veterans using AI:** people with 10+ years in a traditional industry (construction, insurance, agriculture, mining) building AI tools for the work they know.
+- **Repeat founders after a quiet exit:** people who sold a startup and are nearing the end of their stay with the buyer. Found on Exit Radar.
+
+The Radar home page explains how the pages fit together: decide who to look for (Thesis), find them early (Exit Radar, New companies), rank who to call first (Radar), then track the conversation (Pipeline).
 
 ## What's real and what's sample
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionBadge, Avatar, Eyebrow, ScoreRing } from "@/components/Badges";
 import { getFounders } from "@/lib/scoring";
+import { getExitFounders, getExits } from "@/lib/exits";
 import { SEGMENTS } from "@/lib/segments";
 
 export const metadata: Metadata = { title: "Thesis · Founder Radar" };
@@ -12,6 +13,8 @@ const card = "rounded-2xl border border-stone-200/80 bg-white p-6 shadow-card";
 // tracking in each.
 export default function ThesisPage() {
   const founders = getFounders();
+  const exitFounders = getExitFounders();
+  const openNow = exitFounders.filter((f) => f.window.status === "open").length;
 
   return (
     <div className="space-y-12">
@@ -27,7 +30,11 @@ export default function ThesisPage() {
 
       {SEGMENTS.map((seg, i) => {
         const inSegment = founders.filter((f) => f.segment === seg.key);
-        const actNow = inSegment.filter((f) => f.action.key === "priority" || f.action.key === "coffee").length;
+        const isRepeat = seg.key === "repeat-founder";
+        const tracked = isRepeat ? exitFounders.length : inSegment.length;
+        const actNow = isRepeat
+          ? openNow
+          : inSegment.filter((f) => f.action.key === "priority" || f.action.key === "coffee").length;
         const columns = [
           { title: "Why it works", items: seg.why },
           { title: "What strong looks like", items: seg.signals },
@@ -44,12 +51,12 @@ export default function ThesisPage() {
               </div>
               <div className="flex gap-6 text-right">
                 <div>
-                  <p className="font-display text-3xl tabular-nums">{inSegment.length}</p>
+                  <p className="font-display text-3xl tabular-nums">{tracked}</p>
                   <p className="text-[12px] text-stone-500">Tracked</p>
                 </div>
                 <div>
                   <p className="font-display text-3xl tabular-nums">{actNow}</p>
-                  <p className="text-[12px] text-stone-500">Act this week</p>
+                  <p className="text-[12px] text-stone-500">{isRepeat ? "Likely free now" : "Act this week"}</p>
                 </div>
               </div>
             </div>
@@ -70,16 +77,30 @@ export default function ThesisPage() {
             <p className="rounded-xl bg-accent-soft/60 px-5 py-3.5 text-[14px] leading-relaxed text-stone-700">
               <span className="font-medium text-accent-ink">How we spot them: </span>
               {seg.howWeSpot}
-              {seg.key === "industry-veteran" && (
+              {seg.source && (
                 <>
                   {" "}
-                  <Link href="/companies" className="text-accent-ink underline decoration-accent-line underline-offset-4">
-                    See new companies
+                  <Link href={seg.source.href} className="text-accent-ink underline decoration-accent-line underline-offset-4">
+                    {seg.source.label}
                   </Link>
                 </>
               )}
             </p>
 
+            {inSegment.length === 0 && seg.key === "repeat-founder" && (
+              <Link
+                href="/exits"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200/80 bg-white px-6 py-5 shadow-card transition-colors hover:bg-stone-50/80"
+              >
+                <span className="text-[14px] text-stone-700">
+                  <span className="font-medium text-stone-900">{exitFounders.length} real founders</span> from{" "}
+                  {getExits().length} startup sales, <span className="font-medium text-stone-900">{openNow} likely free now</span>.
+                </span>
+                <span className="text-[13px] text-accent-ink">Exit Radar →</span>
+              </Link>
+            )}
+
+            {inSegment.length > 0 && (
             <ol className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-card">
               {inSegment.map((f) => (
                 <li key={f.id}>
@@ -102,6 +123,7 @@ export default function ThesisPage() {
                 </li>
               ))}
             </ol>
+            )}
           </section>
         );
       })}

@@ -7,8 +7,8 @@ const NAV = [
   { href: "/", label: "Radar" },
   { href: "/thesis", label: "Thesis" },
   { href: "/exits", label: "Exit Radar" },
-  { href: "/pipeline", label: "Pipeline" },
   { href: "/companies", label: "New companies" },
+  { href: "/pipeline", label: "Pipeline" },
 ];
 
 function RadarMark() {

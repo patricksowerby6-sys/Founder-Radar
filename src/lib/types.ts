@@ -23,7 +23,7 @@ export type PipelineStage =
   | "passed";
 
 // The founder segments in our thesis. See src/lib/segments.ts.
-export type SegmentKey = "scale-up" | "industry-veteran";
+export type SegmentKey = "scale-up" | "industry-veteran" | "repeat-founder";
 
 export type Founder = {
   id: string;

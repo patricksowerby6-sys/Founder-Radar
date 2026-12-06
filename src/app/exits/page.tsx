@@ -50,6 +50,18 @@ export default function ExitsPage() {
           Australian startup sales from 2021 to 2025 and estimates when each founder is likely free. Quiet exits come
           first: those are the founders fewer funds are watching.
         </p>
+        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-stone-500">
+          This is where the{" "}
+          <Link href="/thesis#repeat-founder" className={link}>
+            repeat-founder
+          </Link>{" "}
+          part of our thesis comes from. It tells us <em>when</em> to watch someone. When a founder whose window is
+          open shows a building signal, such as a new company or early hires, they move onto the{" "}
+          <Link href="/" className={link}>
+            Radar
+          </Link>{" "}
+          and get a score.
+        </p>
       </div>
 
       <div className="grid grid-cols-2 divide-stone-200/70 rounded-2xl border border-stone-200/80 bg-white shadow-card sm:grid-cols-4 sm:divide-x">
