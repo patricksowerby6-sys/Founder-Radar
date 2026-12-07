@@ -47,7 +47,14 @@ function timing(f: FounderRow): RadarPart {
   const base = { key: "timing" as const, label: "Timing", max };
   const w = f.window;
   if (w.status === "open")
-    return { ...base, points: max, reason: "Likely free now: past the 2 years founders usually stay with a buyer." };
+    return {
+      ...base,
+      points: max,
+      reason:
+        w.basis === "stayed"
+          ? "Likely free now: past the 4 years founders who stay on usually take."
+          : "Likely free now: past the 2 years founders usually stay with a buyer.",
+    };
   if (w.status === "upcoming") {
     const m = monthsBetween(AS_OF, w.early);
     return {
@@ -61,7 +68,9 @@ function timing(f: FounderRow): RadarPart {
     ...base,
     points: Math.max(10, 30 - since),
     reason:
-      w.basis === "left"
+      w.basis === "checked"
+        ? "Already moved on from the buyer (checked by hand)."
+        : w.basis === "left"
         ? `Left at the deal, ${plural(since, "month")} ago. They may already have started something.`
         : `Likely free for ${plural(since, "month")} already. They may have started something.`,
   };

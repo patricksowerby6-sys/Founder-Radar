@@ -7,6 +7,7 @@ export function ExitTier({ tier }: { tier: ExitRow["tier"] }) {
 // Always say it's an estimate, unless coverage says the founder already left.
 export function FreeRange({ window: w }: { window: FreeWindow }) {
   if (w.basis === "left") return <span>Left at sale</span>;
+  if (w.basis === "checked") return <span>Already moved on</span>;
   const range = w.early === w.late ? formatMonth(w.early) : `${formatMonth(w.early)} – ${formatMonth(w.late)}`;
   return (
     <span className="whitespace-nowrap">

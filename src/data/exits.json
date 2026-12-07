@@ -193,11 +193,29 @@
       "founders": [
         {
           "name": "Will Davies",
-          "stayed": true
+          "stayed": true,
+          "now": {
+            "status": "no-news",
+            "text": "Uber closed Uber Carshare (formerly Car Next Door) in Sept 2024. No public news of their next move, so they may well be free.",
+            "source": {
+              "publisher": "Wikipedia",
+              "title": "Uber Carshare",
+              "url": "https://en.wikipedia.org/wiki/Uber_Carshare"
+            }
+          }
         },
         {
           "name": "Dave Trumbull",
-          "stayed": true
+          "stayed": true,
+          "now": {
+            "status": "no-news",
+            "text": "Uber closed Uber Carshare (formerly Car Next Door) in Sept 2024. No public news of their next move, so they may well be free.",
+            "source": {
+              "publisher": "Wikipedia",
+              "title": "Uber Carshare",
+              "url": "https://en.wikipedia.org/wiki/Uber_Carshare"
+            }
+          }
         }
       ],
       "earnOut": {
@@ -321,10 +339,18 @@
       "dealType": "trade sale",
       "founders": [
         {
-          "name": "Lyle Roberts"
+          "name": "Lyle Roberts",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         },
         {
-          "name": "James Spollard"
+          "name": "James Spollard",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         }
       ],
       "earnOut": {

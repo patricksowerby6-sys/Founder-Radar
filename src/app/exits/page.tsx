@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExitTier, FreeRange } from "@/components/ExitBits";
 import { H2, PageTitle, a, tbl, nameLink, more } from "@/components/ui";
-import { DEFAULT_STAY_MONTHS, type FounderRow, formatMonth, getExitFounders, getExits, quarterOf } from "@/lib/exits";
+import { STAY_MONTHS, type FounderRow, formatMonth, getExitFounders, getExits, quarterOf } from "@/lib/exits";
 import { slugify } from "@/lib/radar";
 
 export const metadata: Metadata = { title: "Exits · Founder Radar" };
@@ -30,7 +30,8 @@ export default function ExitsPage() {
     <div className="space-y-10">
       <PageTitle title="Exits">
         {exits.length} Australian startup sales, 2021–25, from public news. Founders usually stay with the buyer{" "}
-        {DEFAULT_STAY_MONTHS.early}–{DEFAULT_STAY_MONTHS.late} months, so free dates are estimates.
+        {STAY_MONTHS.unknown.early / 12}–{STAY_MONTHS.unknown.late / 12} years ({STAY_MONTHS.stayed.early / 12}–
+        {STAY_MONTHS.stayed.late / 12} if the news says they stayed on), so free dates are estimates.
       </PageTitle>
 
       <section>

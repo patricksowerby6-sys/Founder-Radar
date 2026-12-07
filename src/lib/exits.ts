@@ -45,8 +45,13 @@ export type Exit = {
   sources: Source[];
 };
 
-// With no stated earn-out, most founders stay 2–3 years after a sale.
-export const DEFAULT_STAY_MONTHS = { early: 24, late: 36 };
+// How long founders stay with a buyer when no earn-out is stated. From the
+// restart check on the About page: founders who stayed on took 4–5 years to
+// start again; when coverage doesn't say, we allow 2–4 years.
+export const STAY_MONTHS = {
+  unknown: { early: 24, late: 48 },
+  stayed: { early: 48, late: 60 },
+};
 // "Headline" = a big cheque or national coverage. Everything else is "Quiet".
 export const HEADLINE_DEAL_M = 50;
 export const NATIONAL_MEDIA = ["Forbes Australia", "Australian Financial Review", "The Australian", "ABC News", "Sydney Morning Herald", "The Age"];
@@ -54,7 +59,7 @@ export const NATIONAL_MEDIA = ["Forbes Australia", "Australian Financial Review"
 export type FreeWindow = {
   early: string;
   late: string;
-  basis: "earn-out" | "default" | "left";
+  basis: "earn-out" | "default" | "stayed" | "left" | "checked";
   status: "free" | "open" | "upcoming";
 };
 
@@ -83,13 +88,17 @@ function status(early: string, late: string): FreeWindow["status"] {
 export function freeWindow(e: Exit, f?: ExitFounder): FreeWindow {
   const start = iso(toDate(e.announced));
   if (f?.leftAtDeal) return { early: start, late: start, basis: "left", status: status(start, start) };
+  // A hand check showing they've started again or moved on beats any estimate.
+  if (f?.now?.status === "started" || f?.now?.status === "investing")
+    return { early: start, late: start, basis: "checked", status: "free" };
   if (e.earnOut.months) {
     const end = addMonths(e.announced, e.earnOut.months);
     return { early: end, late: end, basis: "earn-out", status: status(end, end) };
   }
-  const early = addMonths(e.announced, DEFAULT_STAY_MONTHS.early);
-  const late = addMonths(e.announced, DEFAULT_STAY_MONTHS.late);
-  return { early, late, basis: "default", status: status(early, late) };
+  const stay = f?.stayed ? STAY_MONTHS.stayed : STAY_MONTHS.unknown;
+  const early = addMonths(e.announced, stay.early);
+  const late = addMonths(e.announced, stay.late);
+  return { early, late, basis: f?.stayed ? "stayed" : "default", status: status(early, late) };
 }
 
 function classify(e: Exit): Pick<ExitRow, "tier" | "tierReason"> {

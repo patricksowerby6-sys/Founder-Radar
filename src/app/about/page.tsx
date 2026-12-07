@@ -40,7 +40,7 @@ export default function AboutPage() {
       <section>
         <H2>The idea</H2>
         <p className="text-gray-700">
-          Founders who sold a startup usually stay with the buyer for 2–3 years, then often start again. When the sale
+          Founders who sold a startup usually stay with the buyer for 2–5 years, then often start again. When the sale
           was small or undisclosed, few investors notice. Founder Radar finds them, estimates when they&apos;re free,
           and ranks who to meet first.
         </p>
@@ -124,11 +124,12 @@ export default function AboutPage() {
         </div>
         <p className="mt-2 text-gray-700">
           What it suggests: founders who left at the sale started again within 2 years. Those who stayed with the buyer
-          or invested first took 4–5 years. So 24–36 months looks early for founders who stay on.
+          or invested first took 4–5 years. So the Radar now estimates 4–5 years for founders the news says stayed on,
+          and 2–4 years when it doesn&apos;t say.
         </p>
         <p className="mt-1 text-xs text-gray-500">
           Small and biased: it only includes founders who did start again and made the news. Some don&apos;t: so far,
-          Edwina Sharrock has become an angel investor instead. Not yet used in the score.
+          Edwina Sharrock has become an angel investor instead.
         </p>
       </section>
 
@@ -137,7 +138,7 @@ export default function AboutPage() {
         <ul className="list-disc space-y-1 pl-4 text-gray-700">
           <li>Small, hand-checked dataset to keep this intro build simple.</li>
           <li>Real data only. No made-up people, no LinkedIn scraping, no contact details.</li>
-          <li>Estimates are labelled. No deal stated an earn-out, so free dates assume 24–36 months.</li>
+          <li>Estimates are labelled. No deal stated an earn-out, so free dates assume 2–4 years, or 4–5 if they stayed on.</li>
           <li>The top 10 founders&apos; current status is checked by hand from public news, not LinkedIn.</li>
           <li>No AI where it adds cost but not facts.</li>
         </ul>

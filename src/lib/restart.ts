@@ -1,6 +1,6 @@
 import data from "@/data/restart-check.json";
 
-// A small check of the "free after 24–36 months" guess, using earlier founders
+// A small check of the original "free after 24–36 months" guess, using earlier founders
 // who sold a startup and later started again. Hand-collected, with sources.
 
 export type RestartCase = (typeof data.cases)[number];

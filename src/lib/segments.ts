@@ -24,7 +24,7 @@ export const SEGMENTS: Segment[] = [
       "Someone who has already built and sold a startup knows how to do it again, and often starts again once they're free of the buyer. The ones whose sale was small or undisclosed get far less attention than the big names.",
     why: [
       "They've done the whole journey once: building, hiring, raising and selling a company.",
-      "Their next move is fairly predictable: most stay with the buyer for 2–3 years, then leave.",
+      "Their next move is fairly predictable: most stay with the buyer for 2–5 years, then leave.",
       "Small and undisclosed sales barely make the news, so few funds track those founders.",
     ],
     signals: [

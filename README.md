@@ -22,7 +22,7 @@ It finds people who sold an Australian startup, estimates when they're likely fr
 
 - **Exits and founders:** public news (Startup Daily, SmartCompany, Business News Australia, Forbes Australia and others). Facts are stored in my own words with a link to the source, never article text. Only people named in that coverage are listed. No contact details or social profiles.
 - **New companies:** ASIC's public [Company Dataset](https://data.gov.au/data/dataset/asic-companies) (CC BY 3.0 AU).
-- **Estimates are labelled.** No deal stated an earn-out, so "likely free" assumes founders stay 24–36 months after the sale. If coverage says a founder left at the deal, they count as free from that date.
+- **Estimates are labelled.** No deal stated an earn-out, so "likely free" assumes founders stay 2–4 years after the sale, or 4–5 years if coverage says they stayed on (based on a small check of earlier founders, on the About page). If coverage says a founder left at the deal, they count as free from that date.
 
 ## How the Radar score works
 
