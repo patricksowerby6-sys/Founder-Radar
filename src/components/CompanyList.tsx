@@ -12,7 +12,8 @@ import { formatDate } from "@/lib/dates";
 const THESIS = "thesis-match";
 
 export function CompanyList({ companies, rules }: { companies: NewCompany[]; rules: string[] }) {
-  const [rule, setRule] = useState<string | null>(null);
+  // Start on the thesis matches: the short list worth a look. "All" is one click away.
+  const [rule, setRule] = useState<string | null>(THESIS);
   const matches = (c: NewCompany, r: string) => (r === THESIS ? industryOf(c.name) !== null : c.matched.includes(r));
   const shown = rule ? companies.filter((c) => matches(c, rule)) : companies;
   const count = (r: string) => companies.filter((c) => matches(c, r)).length;
@@ -23,9 +24,6 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
   return (
     <section>
       <div className="mb-3 flex flex-wrap gap-1" role="group" aria-label="Filter by why a company matched">
-        <button type="button" className={chip(rule === null)} aria-pressed={rule === null} onClick={() => setRule(null)}>
-          All {companies.length}
-        </button>
         <button
           type="button"
           className={chip(rule === THESIS)}
@@ -34,6 +32,9 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
           title="Tech companies whose name also names a traditional industry"
         >
           Industry + tech {count(THESIS)}
+        </button>
+        <button type="button" className={chip(rule === null)} aria-pressed={rule === null} onClick={() => setRule(null)}>
+          All {companies.length}
         </button>
         {rules.map((r) => (
           <button key={r} type="button" className={chip(rule === r)} aria-pressed={rule === r} onClick={() => setRule(r)}>

@@ -18,17 +18,17 @@ export default function RadarPage() {
         first. {freeNow} are likely free to start again now.
       </PageTitle>
 
-      <FounderTable founders={founders.slice(0, SHOW_FIRST)} start={1} />
+      <FounderTable founders={founders.slice(0, SHOW_FIRST)} />
       <details className="mt-2">
         <summary className={more}>
           Show all {founders.length}
         </summary>
-        <FounderTable founders={founders.slice(SHOW_FIRST)} start={SHOW_FIRST + 1} />
+        <FounderTable founders={founders.slice(SHOW_FIRST)} />
       </details>
 
       <p className="mt-8 text-xs leading-relaxed text-gray-500">
         Score out of 100: timing {RADAR_WEIGHTS.timing}, low-profile sale {RADAR_WEIGHTS.quiet}, left the buyer{" "}
-        {RADAR_WEIGHTS.stay}, track record {RADAR_WEIGHTS.record}. Free dates are estimates. Small, hand-checked
+        {RADAR_WEIGHTS.stay}, track record {RADAR_WEIGHTS.record}. Equal scores share a rank. Free dates are estimates. Small, hand-checked
         dataset.{" "}
         <Link href="/about" className={a}>
           About
@@ -38,7 +38,7 @@ export default function RadarPage() {
   );
 }
 
-function FounderTable({ founders, start }: { founders: RadarFounder[]; start: number }) {
+function FounderTable({ founders }: { founders: RadarFounder[] }) {
   return (
     <table className={tbl.table}>
       <thead>
@@ -52,9 +52,12 @@ function FounderTable({ founders, start }: { founders: RadarFounder[]; start: nu
         </tr>
       </thead>
       <tbody>
-        {founders.map((f, i) => (
+        {founders.map((f) => (
           <tr key={`${f.exit.id}-${f.id}`} className="hover:bg-blue-50/40">
-            <td className={`${tbl.td} text-gray-400 tabular-nums`}>{start + i}</td>
+            <td className={`${tbl.td} whitespace-nowrap text-gray-400 tabular-nums`}>
+              {f.tied ? "=" : ""}
+              {f.rank}
+            </td>
             <td className={tbl.td}>
               <Link href={`/exits/${f.exit.id}/${f.id}`} className={nameLink}>
                 {f.name}

@@ -21,6 +21,8 @@ export type RadarAction = { key: ActionKey; label: string; why: string };
 export type RadarFounder = FounderRow & {
   id: string; // slug, unique within the exit
   score: number;
+  rank: number; // 1 = meet first; founders with the same score share a rank
+  tied: boolean; // true when another founder has the same score
   breakdown: RadarPart[];
   action: RadarAction;
 };
@@ -111,7 +113,9 @@ function action(f: FounderRow): RadarAction {
   return { key: "event", label: "Check what they're doing", why: "They're probably free already. Check whether they've started something new." };
 }
 
-const founders: RadarFounder[] = getExitFounders()
+// Highest score first. Equal scores share a rank (shown as "=1"); within a tie,
+// the more recent sale is listed first, then by name.
+const scored = getExitFounders()
   .map((f) => {
     const breakdown = [timing(f), quiet(f), stay(f), record(f)];
     return {
@@ -122,7 +126,21 @@ const founders: RadarFounder[] = getExitFounders()
       action: action(f),
     };
   })
-  .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  .sort(
+    (a, b) =>
+      b.score - a.score || b.exit.announced.localeCompare(a.exit.announced) || a.name.localeCompare(b.name),
+  );
+
+const founders: RadarFounder[] = rankByScore(scored);
+
+// Standard competition ranking: scores 90, 90, 85 get ranks 1, 1, 3.
+export function rankByScore<T extends { score: number }>(sorted: T[]): (T & { rank: number; tied: boolean })[] {
+  return sorted.map((f) => {
+    const first = sorted.findIndex((g) => g.score === f.score);
+    const count = sorted.filter((g) => g.score === f.score).length;
+    return { ...f, rank: first + 1, tied: count > 1 };
+  });
+}
 
 export function getRadarFounders() {
   return founders;

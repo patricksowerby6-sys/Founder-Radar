@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CompanyList } from "@/components/CompanyList";
 import { PageTitle, a } from "@/components/ui";
 import { ASIC } from "@/lib/companies";
@@ -18,7 +19,11 @@ export default function CompaniesPage() {
         <a href={source.url} target="_blank" rel="noopener noreferrer" className={a}>
           ASIC register
         </a>
-        , which doesn&apos;t list directors.
+        , which doesn&apos;t list directors. Shown first: names that also name a traditional industry, the{" "}
+        <Link href="/thesis" className={a}>
+          Thesis&apos;s
+        </Link>{" "}
+        third group.
       </PageTitle>
       <CompanyList companies={companies} rules={rules} />
     </div>

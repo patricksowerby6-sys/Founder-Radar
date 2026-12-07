@@ -41,6 +41,7 @@ Deliberately left out: age, gender, schooling, and anything not in the public co
 npm install          # first time only
 npm run dev          # then open http://localhost:3000
 npm run import:asic  # refresh the New companies list from ASIC
+npm test             # check the date maths, scores and data (also runs on GitHub)
 ```
 
 ## Where things live
@@ -59,3 +60,4 @@ npm run import:asic  # refresh the New companies list from ASIC
 | `src/app/pipeline/page.tsx` | Pipeline board |
 | `src/lib/store.ts` | Saves pipeline stages and notes in your browser |
 | `src/lib/links.ts` | GitHub link, and the video link once it's recorded |
+| `tests/` | Tests for the date maths, scores and data |

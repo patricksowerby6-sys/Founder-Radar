@@ -3,8 +3,16 @@ import { Header } from "@/components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://founder-radar-delta.vercel.app"),
   title: "Founder Radar",
   description: "Founders from Australian startup sales, ranked by who to meet first.",
+  openGraph: {
+    title: "Founder Radar",
+    description: "Founders from Australian startup sales, ranked by who to meet first.",
+    url: "/",
+    siteName: "Founder Radar",
+    type: "website",
+  },
 };
 
 // The layout wraps every page: header on top, page content below.
