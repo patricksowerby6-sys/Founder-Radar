@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { FreeRange } from "@/components/ExitBits";
+import { FreeRange, NowStatus } from "@/components/ExitBits";
 import { PageTitle, Score, a, tbl, nameLink, more } from "@/components/ui";
-import { formatMonth, getExits } from "@/lib/exits";
+import { NOW_CHECKED, formatMonth, getExits } from "@/lib/exits";
+import { formatDate } from "@/lib/dates";
 import { RADAR_WEIGHTS, type RadarFounder, getRadarFounders } from "@/lib/radar";
 
 const SHOW_FIRST = 10;
@@ -10,12 +11,15 @@ const SHOW_FIRST = 10;
 export default function RadarPage() {
   const founders = getRadarFounders();
   const freeNow = founders.filter((f) => f.window.status === "open").length;
+  const checked = founders.filter((f) => f.now).length;
+  const started = founders.filter((f) => f.now?.status === "started").length;
 
   return (
     <div>
       <PageTitle title="Radar">
         {founders.length} founders from {getExits().length} Australian startup sales (2021–25), ranked by who to meet
-        first. {freeNow} are likely free to start again now.
+        first. {freeNow} are likely free to start again now. {checked} checked by hand on {formatDate(NOW_CHECKED)}: {started} have already started new
+        companies.
       </PageTitle>
 
       <FounderTable founders={founders.slice(0, SHOW_FIRST)} />
@@ -47,6 +51,7 @@ function FounderTable({ founders }: { founders: RadarFounder[] }) {
           <th className={tbl.th}>Founder</th>
           <th className={`${tbl.th} hidden sm:table-cell`}>Sold</th>
           <th className={`${tbl.th} hidden md:table-cell`}>Likely free</th>
+          <th className={tbl.th}>Now</th>
           <th className={`${tbl.th} hidden lg:table-cell`}>Next step</th>
           <th className={`${tbl.th} text-right`}>Score</th>
         </tr>
@@ -71,6 +76,9 @@ function FounderTable({ founders }: { founders: RadarFounder[] }) {
             </td>
             <td className={`${tbl.td} hidden text-gray-600 md:table-cell`}>
               <FreeRange window={f.window} />
+            </td>
+            <td className={tbl.td}>
+              <NowStatus now={f.now} />
             </td>
             <td className={`${tbl.td} hidden text-gray-600 lg:table-cell`}>{f.action.label}</td>
             <td className={`${tbl.td} text-right`}>

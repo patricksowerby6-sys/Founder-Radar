@@ -1,5 +1,6 @@
 {
   "collected": "2026-12-06",
+  "nowChecked": "2026-12-07",
   "note": "Facts only, written in our own words, with the source for each deal. No article text is stored. Founders are only people named in the linked coverage.",
   "exits": [
     {
@@ -262,12 +263,30 @@
       "founders": [
         {
           "name": "Hannah Spilva",
-          "note": "Joins the buyer's board."
+          "note": "Joins the buyer's board.",
+          "now": {
+            "status": "started",
+            "text": "Founded Done, an at-home hair colour brand. Raised a pre-seed round; first news Sept 2025.",
+            "source": {
+              "publisher": "SmartCompany",
+              "title": "After selling LVLY for $35 million, co-founder Hannah Spilva attracts investors for new haircare startup Done",
+              "url": "https://www.smartcompany.com.au/exclusive/done-lvly-founder-hannah-spilva-hair-colour-startup/"
+            }
+          }
         },
         {
           "name": "Verity Tuck",
           "note": "Reported to be leaving the business.",
-          "leftAtDeal": true
+          "leftAtDeal": true,
+          "now": {
+            "status": "started",
+            "text": "Co-founded Goldee, an AI assistant for parents. First news Feb 2024.",
+            "source": {
+              "publisher": "SmartCompany",
+              "title": "LVLY co-founder Verity Tuck wants AI to ease the mental load for parents",
+              "url": "https://www.smartcompany.com.au/entrepreneurs/new-ai-assistant-for-parents-help-carry-parents-mental-load/"
+            }
+          }
         }
       ],
       "earnOut": {
@@ -369,10 +388,18 @@
       "dealType": "merger",
       "founders": [
         {
-          "name": "Paul Tory"
+          "name": "Paul Tory",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         },
         {
-          "name": "Josh Goulburn"
+          "name": "Josh Goulburn",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         }
       ],
       "earnOut": {
@@ -406,7 +433,16 @@
         {
           "name": "Edwina Sharrock",
           "note": "Will keep working with the buyer on Birth Beat.",
-          "stayed": true
+          "stayed": true,
+          "now": {
+            "status": "investing",
+            "text": "Exited in 2023. Now a non-executive director, business coach and angel investor.",
+            "source": {
+              "publisher": "Cartier Women's Initiative",
+              "title": "Jury member: Edwina Sharrock",
+              "url": "https://www.cartierwomensinitiative.com/jury/edwina-sharrock"
+            }
+          }
         }
       ],
       "earnOut": {
@@ -440,7 +476,11 @@
         {
           "name": "Christy Laurence",
           "note": "Stays to run Plann inside Linktree.",
-          "stayed": true
+          "stayed": true,
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         }
       ],
       "earnOut": {
@@ -475,13 +515,25 @@
       "dealType": "trade sale",
       "founders": [
         {
-          "name": "Gustavo Hoirisch"
+          "name": "Gustavo Hoirisch",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         },
         {
-          "name": "Justin Joffe"
+          "name": "Justin Joffe",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         },
         {
-          "name": "Brett Joffe"
+          "name": "Brett Joffe",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         }
       ],
       "earnOut": {
@@ -508,7 +560,16 @@
       "dealType": "trade sale",
       "founders": [
         {
-          "name": "Ben Zyl"
+          "name": "Ben Zyl",
+          "now": {
+            "status": "at-buyer",
+            "text": "Country Lead, Australia at Banked (the buyer), per his Startup Daily author bio.",
+            "source": {
+              "publisher": "Startup Daily",
+              "title": "Ben Zyl, author profile",
+              "url": "https://www.startupdaily.net/author/ben-zyl-2/"
+            }
+          }
         }
       ],
       "earnOut": {
@@ -540,7 +601,11 @@
       "dealType": "merger",
       "founders": [
         {
-          "name": "Ajay Prakash"
+          "name": "Ajay Prakash",
+          "now": {
+            "status": "no-news",
+            "text": "No public news since the sale."
+          }
         }
       ],
       "earnOut": {

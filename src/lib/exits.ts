@@ -8,8 +8,27 @@ import { AS_OF } from "@/lib/dates";
 
 export type DealType = "trade sale" | "acqui-hire" | "merger";
 
-export type ExitFounder = { name: string; note?: string; leftAtDeal?: boolean; stayed?: boolean };
 export type Source = { publisher: string; title: string; url: string };
+
+// What a founder is doing now, checked by hand from public news (not LinkedIn).
+// "no-news" means we looked and found nothing public since the sale.
+export type NowStatus = "started" | "investing" | "at-buyer" | "no-news";
+export type FounderNow = { status: NowStatus; text: string; source?: Source };
+export const NOW_LABELS: Record<NowStatus, string> = {
+  started: "Started again",
+  investing: "Investing",
+  "at-buyer": "At the buyer",
+  "no-news": "No news",
+};
+export const NOW_CHECKED: string = data.nowChecked;
+
+export type ExitFounder = {
+  name: string;
+  note?: string;
+  leftAtDeal?: boolean;
+  stayed?: boolean;
+  now?: FounderNow;
+};
 
 export type Exit = {
   id: string;

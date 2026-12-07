@@ -1,0 +1,72 @@
+{
+  "checked": "2026-12-07",
+  "note": "A small check of the 24–36 month guess: earlier Australian founders who sold a startup and later started again. Gap = sale to the new company's founding (or first news of it). Facts only, with sources.",
+  "cases": [
+    {
+      "founder": "Bevan Slattery",
+      "sold": "PIPE Networks to TPG",
+      "soldOn": "2010-05",
+      "next": "NextDC",
+      "nextOn": "2010",
+      "gapYears": 0.5,
+      "gapText": "Under 1 year",
+      "after": "Left at the sale",
+      "source": { "publisher": "Wikipedia", "title": "Bevan Slattery", "url": "https://en.wikipedia.org/wiki/Bevan_Slattery" }
+    },
+    {
+      "founder": "Verity Tuck",
+      "sold": "LVLY to Limitless Technology",
+      "soldOn": "2022-04",
+      "next": "Goldee",
+      "nextOn": "2024-02",
+      "gapYears": 1.8,
+      "gapText": "22 months",
+      "after": "Left at the sale",
+      "source": { "publisher": "SmartCompany", "title": "LVLY co-founder Verity Tuck wants AI to ease the mental load for parents", "url": "https://www.smartcompany.com.au/entrepreneurs/new-ai-assistant-for-parents-help-carry-parents-mental-load/" }
+    },
+    {
+      "founder": "Hannah Spilva",
+      "sold": "LVLY to Limitless Technology",
+      "soldOn": "2022-04",
+      "next": "Done",
+      "nextOn": "2025-09",
+      "gapYears": 3.4,
+      "gapText": "41 months",
+      "after": "Joined the buyer's board",
+      "source": { "publisher": "SmartCompany", "title": "After selling LVLY for $35 million, co-founder Hannah Spilva attracts investors for new haircare startup Done", "url": "https://www.smartcompany.com.au/exclusive/done-lvly-founder-hannah-spilva-hair-colour-startup/" }
+    },
+    {
+      "founder": "Ben Keighran",
+      "sold": "Chomp to Apple",
+      "soldOn": "2012-02",
+      "next": "Caffeine",
+      "nextOn": "2016",
+      "gapYears": 4,
+      "gapText": "About 4 years",
+      "after": "Stayed at Apple 4 years",
+      "source": { "publisher": "Wikipedia", "title": "Ben Keighran", "url": "https://en.wikipedia.org/wiki/Ben_Keighran" }
+    },
+    {
+      "founder": "Leigh Jasper",
+      "sold": "Aconex to Oracle",
+      "soldOn": "2018-03",
+      "next": "Firmable",
+      "nextOn": "2023",
+      "gapYears": 5,
+      "gapText": "About 5 years",
+      "after": "Venture investing first",
+      "source": { "publisher": "CFOtech", "title": "Leigh Jasper wins Pearcey Victorian Entrepreneur award", "url": "https://cfotech.com.au/story/leigh-jasper-wins-pearcey-victorian-entrepreneur-award" }
+    },
+    {
+      "founder": "Ned Dwyer",
+      "sold": "Elto to GoDaddy",
+      "soldOn": "2015-04",
+      "next": "Great Question",
+      "nextOn": "2020",
+      "gapYears": 5,
+      "gapText": "About 5 years",
+      "after": "Joined GoDaddy",
+      "source": { "publisher": "Startup Daily", "title": "Expat Australian founder Ned Dwyer on how to raise in Silicon Valley", "url": "https://www.startupdaily.net/advice/business-strategy/expat-australian-founder-ned-dwyer-on-how-to-raise-in-silicon-valley-having-just-bagged-a-20-million-series-a/" }
+    }
+  ]
+}

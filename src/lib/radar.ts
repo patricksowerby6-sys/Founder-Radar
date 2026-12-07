@@ -102,6 +102,11 @@ function record(f: FounderRow): RadarPart {
 }
 
 function action(f: FounderRow): RadarAction {
+  // A hand check of what they're doing now beats the estimate.
+  if (f.now?.status === "started")
+    return { key: "priority", label: "Look at their new company", why: "They've already started again. See what they're building and whether it's raising." };
+  if (f.now?.status === "investing")
+    return { key: "event", label: "Meet as an angel", why: "They're investing rather than founding. Worth knowing as a co-investor and source of deals." };
   const w = f.window;
   if (w.status === "open")
     return { key: "priority", label: "Good time to connect", why: "They're likely free now. A good time to get to know them, before they start raising." };

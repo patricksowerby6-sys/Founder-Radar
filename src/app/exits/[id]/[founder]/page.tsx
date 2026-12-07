@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FreeRange } from "@/components/ExitBits";
+import { FreeRange, NowStatus } from "@/components/ExitBits";
 import { NotesField, StageSelect } from "@/components/FounderControls";
 import { H2, PageTitle, Score, a, tbl } from "@/components/ui";
-import { formatMonth } from "@/lib/exits";
+import { formatDate } from "@/lib/dates";
+import { NOW_CHECKED, formatMonth } from "@/lib/exits";
 import { getRadarFounder, getRadarFounders } from "@/lib/radar";
 
 export function generateStaticParams() {
@@ -51,6 +52,23 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
         <dt className="text-gray-500">Score</dt>
         <dd>
           <Score score={f.score} /> / 100
+        </dd>
+        <dt className="text-gray-500">Now</dt>
+        <dd>
+          <NowStatus now={f.now} />{" "}
+          {f.now ? (
+            <span className="text-gray-600">
+              {f.now.text}{" "}
+              {f.now.source && (
+                <a href={f.now.source.url} target="_blank" rel="noopener noreferrer" className={a}>
+                  {f.now.source.publisher}
+                </a>
+              )}{" "}
+              <span className="text-xs text-gray-400">checked {formatDate(NOW_CHECKED)}</span>
+            </span>
+          ) : (
+            <span className="text-xs text-gray-400">Not checked yet. The top 10 are checked first.</span>
+          )}
         </dd>
         <dt className="text-gray-500">Next step</dt>
         <dd>
