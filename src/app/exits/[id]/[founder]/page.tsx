@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/exits/[id]/[found
 export default function RadarFounderPage({ params }: PageProps<"/exits/[id]/[founder]">) {
   return (
     <div>
-      <Link href="/" className="text-stone-500 hover:text-stone-900">
+      <Link href="/" className="text-gray-500 hover:text-gray-900">
         ← Radar
       </Link>
       <Suspense fallback={null}>
@@ -48,15 +48,15 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
       </PageTitle>
 
       <dl className="grid max-w-2xl grid-cols-[8rem_1fr] gap-y-1.5">
-        <dt className="text-stone-500">Score</dt>
+        <dt className="text-gray-500">Score</dt>
         <dd>
           <Score score={f.score} /> / 100
         </dd>
-        <dt className="text-stone-500">Next step</dt>
+        <dt className="text-gray-500">Next step</dt>
         <dd>
-          {f.action.label}. <span className="text-stone-500">{f.action.why}</span>
+          {f.action.label}. <span className="text-gray-500">{f.action.why}</span>
         </dd>
-        <dt className="text-stone-500">Likely free</dt>
+        <dt className="text-gray-500">Likely free</dt>
         <dd>
           <FreeRange window={f.window} />
         </dd>
@@ -71,9 +71,9 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
                 <td className={`${tbl.td} whitespace-nowrap`}>{p.label}</td>
                 <td className={`${tbl.td} whitespace-nowrap text-right tabular-nums`}>
                   {p.points}
-                  <span className="text-stone-400">/{p.max}</span>
+                  <span className="text-gray-400">/{p.max}</span>
                 </td>
-                <td className={`${tbl.td} text-stone-500`}>{p.reason}</td>
+                <td className={`${tbl.td} text-gray-500`}>{p.reason}</td>
               </tr>
             ))}
           </tbody>
@@ -99,11 +99,11 @@ async function FounderDetail({ params }: { params: Promise<{ id: string; founder
               <a href={s.url} target="_blank" rel="noopener noreferrer" className={a}>
                 {s.title}
               </a>
-              <span className="text-stone-400"> · {s.publisher}</span>
+              <span className="text-gray-400"> · {s.publisher}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-stone-500">
+        <p className="mt-3 text-xs text-gray-500">
           Watch for a new company, news they&apos;ve left {e.acquirer}, or early hires. Facts only from public coverage;
           no contact details stored.
         </p>

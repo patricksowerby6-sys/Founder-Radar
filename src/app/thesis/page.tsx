@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageTitle, a } from "@/components/ui";
+import { PageTitle, a, more } from "@/components/ui";
 import { ASIC, industryOf } from "@/lib/companies";
 import { getExitFounders } from "@/lib/exits";
 import { SEGMENTS } from "@/lib/segments";
@@ -45,13 +45,13 @@ export default function ThesisPage() {
             <h2 className="font-semibold">
               {i + 1}. {seg.name}
             </h2>
-            <p className="mt-1 text-stone-700">{seg.thesis}</p>
-            <p className="mt-1 text-stone-500">{status[seg.key]}</p>
+            <p className="mt-1 text-gray-700">{seg.thesis}</p>
+            <p className="mt-1 text-gray-500">{status[seg.key]}</p>
             <details className="mt-2">
-              <summary className="cursor-pointer text-stone-500 hover:text-stone-900">Why, and where it breaks</summary>
-              <div className="mt-2 grid gap-4 text-stone-600 sm:grid-cols-2">
+              <summary className={more}>Why, and where it breaks</summary>
+              <div className="mt-2 grid gap-4 text-gray-600 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-stone-500">Why it works</p>
+                  <p className="text-xs text-gray-500">Why it works</p>
                   <ul className="mt-1 list-disc space-y-1 pl-4">
                     {seg.why.map((x) => (
                       <li key={x}>{x}</li>
@@ -59,7 +59,7 @@ export default function ThesisPage() {
                   </ul>
                 </div>
                 <div>
-                  <p className="text-xs text-stone-500">Where it breaks</p>
+                  <p className="text-xs text-gray-500">Where it breaks</p>
                   <ul className="mt-1 list-disc space-y-1 pl-4">
                     {seg.risks.map((x) => (
                       <li key={x}>{x}</li>

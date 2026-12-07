@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FreeRange } from "@/components/ExitBits";
-import { H2, PageTitle, a, tbl } from "@/components/ui";
+import { H2, PageTitle, a, tbl, nameLink } from "@/components/ui";
 import { formatMonth, freeWindow, getExit, getExits } from "@/lib/exits";
 import { slugify } from "@/lib/radar";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/exits/[id]">) {
 export default function ExitPage({ params }: PageProps<"/exits/[id]">) {
   return (
     <div>
-      <Link href="/exits" className="text-stone-500 hover:text-stone-900">
+      <Link href="/exits" className="text-gray-500 hover:text-gray-900">
         ← Exits
       </Link>
       <Suspense fallback={null}>
@@ -52,7 +52,7 @@ async function ExitDetail({ params }: { params: Promise<{ id: string }> }) {
       <dl className="grid max-w-2xl grid-cols-[8rem_1fr] gap-y-1.5">
         {facts.map(([k, v]) => (
           <div key={k} className="contents">
-            <dt className="text-stone-500">{k}</dt>
+            <dt className="text-gray-500">{k}</dt>
             <dd className="first-letter:uppercase">{v}</dd>
           </div>
         ))}
@@ -65,10 +65,10 @@ async function ExitDetail({ params }: { params: Promise<{ id: string }> }) {
             {e.founders.map((f) => (
               <tr key={f.name}>
                 <td className={tbl.td}>
-                  <Link href={`/exits/${e.id}/${slugify(f.name)}`} className="font-medium hover:underline">
+                  <Link href={`/exits/${e.id}/${slugify(f.name)}`} className={nameLink}>
                     {f.name}
                   </Link>
-                  {f.note && <span className="block text-xs text-stone-500">{f.note}</span>}
+                  {f.note && <span className="block text-xs text-gray-500">{f.note}</span>}
                 </td>
                 <td className={`${tbl.td} text-right`}>
                   <FreeRange window={freeWindow(e, f)} />
@@ -87,7 +87,7 @@ async function ExitDetail({ params }: { params: Promise<{ id: string }> }) {
               <a href={s.url} target="_blank" rel="noopener noreferrer" className={a}>
                 {s.title}
               </a>
-              <span className="text-stone-400"> · {s.publisher}</span>
+              <span className="text-gray-400"> · {s.publisher}</span>
             </li>
           ))}
         </ul>

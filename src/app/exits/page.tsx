@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExitTier, FreeRange } from "@/components/ExitBits";
-import { H2, PageTitle, a, tbl } from "@/components/ui";
+import { H2, PageTitle, a, tbl, nameLink, more } from "@/components/ui";
 import { DEFAULT_STAY_MONTHS, type FounderRow, formatMonth, getExitFounders, getExits, quarterOf } from "@/lib/exits";
 import { slugify } from "@/lib/radar";
 
@@ -35,18 +35,18 @@ export default function ExitsPage() {
 
       <section>
         <H2>When founders are likely free</H2>
-        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {groups
             .filter((g) => g.list.length > 0)
             .map((g) => (
-              <div key={g.title}>
-                <p className="text-xs text-stone-500">
+              <div key={g.title} className="border border-gray-300 bg-white px-2.5 pb-2">
+                <p className="-mx-2.5 mb-1 border-b border-gray-300 bg-gray-100 px-2.5 py-1.5 text-[11px] font-semibold tracking-wide text-gray-600 uppercase">
                   {g.title} · {g.list.length}
                 </p>
                 <NameList list={g.list.slice(0, 6)} />
                 {g.list.length > 6 && (
                   <details>
-                    <summary className="cursor-pointer text-stone-500 hover:text-stone-900">
+                    <summary className={more}>
                       {g.list.length - 6} more
                     </summary>
                     <NameList list={g.list.slice(6)} />
@@ -72,15 +72,15 @@ export default function ExitsPage() {
             </thead>
             <tbody>
               {exits.map((e) => (
-                <tr key={e.id} className="hover:bg-stone-50">
+                <tr key={e.id} className="hover:bg-blue-50/40">
                   <td className={tbl.td}>
-                    <Link href={`/exits/${e.id}`} className="font-medium hover:underline">
+                    <Link href={`/exits/${e.id}`} className={nameLink}>
                       {e.company}
                     </Link>
                   </td>
                   <td className={tbl.td}>{e.acquirer}</td>
                   <td className={`${tbl.td} whitespace-nowrap`}>{formatMonth(e.announced)}</td>
-                  <td className={`${tbl.td} text-stone-600`}>{e.founders.map((f) => f.name).join(", ")}</td>
+                  <td className={`${tbl.td} text-gray-600`}>{e.founders.map((f) => f.name).join(", ")}</td>
                   <td className={`${tbl.td} whitespace-nowrap capitalize`}>{e.dealType}</td>
                   <td className={tbl.td}>
                     <FreeRange window={e.window} />
@@ -98,7 +98,7 @@ export default function ExitsPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-stone-500">
+        <p className="mt-2 text-xs text-gray-500">
           High profile: over $50M or national press. Low profile: everything else, listed first.
         </p>
       </section>
@@ -111,10 +111,10 @@ function NameList({ list }: { list: FounderRow[] }) {
     <ul className="mt-1 space-y-0.5">
       {list.map((f) => (
         <li key={`${f.exit.id}-${f.name}`} className="truncate">
-          <Link href={`/exits/${f.exit.id}/${slugify(f.name)}`} className="hover:underline">
+          <Link href={`/exits/${f.exit.id}/${slugify(f.name)}`} className={nameLink}>
             {f.name}
           </Link>
-          <span className="text-stone-400"> · {f.exit.company}</span>
+          <span className="text-gray-400"> · {f.exit.company}</span>
         </li>
       ))}
     </ul>

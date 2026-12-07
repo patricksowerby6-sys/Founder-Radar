@@ -21,18 +21,21 @@ function isActive(href: string, pathname: string) {
 export function Header() {
   const pathname = usePathname();
   return (
-    <header className="border-b border-stone-200">
-      <div className="mx-auto flex h-12 max-w-5xl items-center gap-6 px-5">
-        <Link href="/" className="shrink-0 text-sm font-semibold">
+    <header className="bg-[#1f2937] text-gray-300">
+      <div className="mx-auto flex h-10 max-w-6xl items-stretch gap-5 px-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold text-white">
+          <span className="inline-block h-3 w-3 bg-accent" aria-hidden />
           Founder Radar
         </Link>
-        <nav className="flex min-w-0 gap-4 overflow-x-auto text-sm [scrollbar-width:none]">
+        <nav className="flex min-w-0 items-stretch overflow-x-auto [scrollbar-width:none]">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap ${
-                isActive(item.href, pathname) ? "text-stone-900" : "text-stone-500 hover:text-stone-900"
+              className={`flex items-center border-b-2 px-2.5 whitespace-nowrap ${
+                isActive(item.href, pathname)
+                  ? "border-white text-white"
+                  : "border-transparent hover:text-white"
               }`}
             >
               {item.label}

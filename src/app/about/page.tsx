@@ -38,7 +38,7 @@ export default function AboutPage() {
 
       <section>
         <H2>The idea</H2>
-        <p className="text-stone-700">
+        <p className="text-gray-700">
           Founders who sold a startup usually stay with the buyer for 2–3 years, then often start again. When the sale
           was small or undisclosed, few investors notice. Founder Radar finds them, estimates when they&apos;re free,
           and ranks who to meet first.
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
       <section>
         <H2>What&apos;s in it</H2>
-        <ul className="list-disc space-y-1 pl-4 text-stone-700">
+        <ul className="list-disc space-y-1 pl-4 text-gray-700">
           <li>
             <Link href="/exits" className={a}>
               Exits
@@ -77,17 +77,17 @@ export default function AboutPage() {
               <tr key={label}>
                 <td className={`${tbl.td} whitespace-nowrap`}>{label}</td>
                 <td className={`${tbl.td} text-right tabular-nums`}>{max}</td>
-                <td className={`${tbl.td} text-stone-500`}>{what}</td>
+                <td className={`${tbl.td} text-gray-500`}>{what}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-stone-500">Never uses age, gender or schooling. It picks who to look at first, not who to back.</p>
+        <p className="mt-2 text-gray-500">Never uses age, gender or schooling. It picks who to look at first, not who to back.</p>
       </section>
 
       <section>
         <H2>Choices</H2>
-        <ul className="list-disc space-y-1 pl-4 text-stone-700">
+        <ul className="list-disc space-y-1 pl-4 text-gray-700">
           <li>Small, hand-checked dataset to keep this intro build simple.</li>
           <li>Real data only. No made-up people, no LinkedIn scraping, no contact details.</li>
           <li>Estimates are labelled. No deal stated an earn-out, so free dates assume 24–36 months.</li>
@@ -97,7 +97,7 @@ export default function AboutPage() {
 
       <section>
         <H2>Next, with more time</H2>
-        <ol className="list-decimal space-y-1 pl-4 text-stone-700">
+        <ol className="list-decimal space-y-1 pl-4 text-gray-700">
           <li>Hundreds of deals, collected automatically.</li>
           <li>Real stay lengths from past founders, instead of 24–36 months.</li>
           <li>Real earn-out terms from ASX and ASIC filings.</li>

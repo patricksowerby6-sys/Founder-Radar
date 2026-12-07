@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-/* Fonts are loaded in layout.tsx */
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Plain system fonts, like most work tools (no web font to load). */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* One accent colour: change it here and it updates everywhere. */
+  --color-accent: #1a5fb4;
+  --color-accent-ink: #154a8c;
+  --color-accent-soft: #e8f0fb;
+  --color-accent-line: #b9cfee;
 }
 
-/* Design tokens: change the accent here and it updates everywhere. */
-@theme {
-  --color-accent: #1f6b57; /* deep green: the one accent colour */
-  --color-accent-ink: #164a3d; /* accent text on light backgrounds */
-  --color-accent-soft: #eef5f1; /* pale accent tint */
-  --color-accent-line: #c5dcd2; /* accent borders */
-
+html {
+  font-size: 13px;
 }
 
 body {
-  background: #fff;
-  color: #1c1917;
+  background: #f4f5f7;
+  color: #1f2328;
 }
 
 ::selection {

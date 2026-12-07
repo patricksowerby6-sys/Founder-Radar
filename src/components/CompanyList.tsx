@@ -3,6 +3,7 @@
 // The filterable list on the New companies page. Runs in the browser so the
 // filter buttons respond instantly; the data itself is baked in at build time.
 
+import { a, tbl } from "@/components/ui";
 import { useState } from "react";
 import { abnLookupUrl, displayName, formatAcn, industryOf, type NewCompany } from "@/lib/companies";
 import { formatDate } from "@/lib/dates";
@@ -17,7 +18,7 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
   const count = (r: string) => companies.filter((c) => matches(c, r)).length;
 
   const chip = (active: boolean) =>
-    `rounded px-2 py-0.5 text-xs ${active ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`;
+    `rounded-sm border px-2 py-0.5 text-xs ${active ? "border-accent bg-accent text-white" : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"}`;
 
   return (
     <section>
@@ -41,39 +42,39 @@ export function CompanyList({ companies, rules }: { companies: NewCompany[]; rul
         ))}
       </div>
 
-      <table className="w-full border-collapse">
+      <table className={tbl.table}>
         <thead>
           <tr>
-            <th className="border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500">Company</th>
-            <th className="hidden border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500 sm:table-cell">
+            <th className={`${tbl.th}`}>Company</th>
+            <th className={`${tbl.th} hidden sm:table-cell`}>
               Matched
             </th>
-            <th className="border-b border-stone-200 py-2 pr-4 text-left text-xs font-normal text-stone-500">Registered</th>
-            <th className="hidden border-b border-stone-200 py-2 text-left text-xs font-normal text-stone-500 sm:table-cell">
+            <th className={`${tbl.th}`}>Registered</th>
+            <th className={`${tbl.th} hidden sm:table-cell`}>
               ABN
             </th>
           </tr>
         </thead>
         <tbody>
           {shown.map((c) => (
-            <tr key={c.acn} className="hover:bg-stone-50">
-              <td className="border-b border-stone-100 py-2 pr-4" title={c.name}>
+            <tr key={c.acn} className="hover:bg-blue-50/40">
+              <td className={`${tbl.td}`} title={c.name}>
                 {displayName(c.name)}
-                <span className="ml-2 text-xs text-stone-400 tabular-nums">ACN {formatAcn(c.acn)}</span>
+                <span className="ml-2 text-xs text-gray-400 tabular-nums">ACN {formatAcn(c.acn)}</span>
               </td>
-              <td className="hidden border-b border-stone-100 py-2 pr-4 text-stone-500 sm:table-cell">
+              <td className={`${tbl.td} text-gray-500 hidden sm:table-cell`}>
                 {[industryOf(c.name), ...c.matched].filter(Boolean).join(", ")}
               </td>
-              <td className="border-b border-stone-100 py-2 pr-4 whitespace-nowrap text-stone-500 tabular-nums">
+              <td className={`${tbl.td} whitespace-nowrap text-gray-500 tabular-nums`}>
                 {formatDate(c.registered)}
               </td>
-              <td className="hidden border-b border-stone-100 py-2 text-stone-500 sm:table-cell">
+              <td className={`${tbl.td} text-gray-500 hidden sm:table-cell`}>
                 {c.abn ? (
                   <a
                     href={abnLookupUrl(c.abn)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-stone-300 underline-offset-2 hover:decoration-stone-900"
+                    className={a}
                   >
                     Lookup
                   </a>

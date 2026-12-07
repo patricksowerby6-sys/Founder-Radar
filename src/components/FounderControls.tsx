@@ -24,7 +24,7 @@ export function StageSelect({
         aria-label="Pipeline stage"
         value={stage}
         onChange={(e) => setStage(id, e.target.value as PipelineStage)}
-        className={`w-full cursor-pointer appearance-none rounded border border-stone-200 bg-white text-stone-700 hover:border-stone-300 focus:border-stone-400 focus:outline-none ${
+        className={`w-full cursor-pointer appearance-none rounded-sm border border-gray-300 bg-white text-gray-700 hover:border-gray-300 focus:border-gray-400 focus:outline-none ${
           compact ? "py-0.5 pr-6 pl-1.5 text-xs" : "py-1.5 pr-8 pl-2 text-sm"
         }`}
       >
@@ -37,7 +37,7 @@ export function StageSelect({
       <svg
         aria-hidden
         viewBox="0 0 12 12"
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-stone-400 ${
+        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-gray-400 ${
           compact ? "right-1.5 h-2.5 w-2.5" : "right-3 h-3 w-3"
         }`}
       >
@@ -57,9 +57,9 @@ export function NotesField({ id }: { id: string }) {
         onChange={(e) => setNotes(id, e.target.value)}
         rows={4}
         placeholder="Notes"
-        className="w-full resize-y rounded border border-stone-200 p-2 text-sm text-stone-800 placeholder:text-stone-400 focus:border-stone-400 focus:outline-none"
+        className="w-full resize-y rounded-sm border border-gray-300 p-2 text-sm text-gray-800 placeholder:text-gray-400 focus:border-gray-400 focus:outline-none"
       />
-      <p className="mt-1 text-xs text-stone-400">Saved in this browser.</p>
+      <p className="mt-1 text-xs text-gray-400">Saved in this browser.</p>
     </div>
   );
 }

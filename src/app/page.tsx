@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FreeRange } from "@/components/ExitBits";
-import { PageTitle, Score, a, tbl } from "@/components/ui";
+import { PageTitle, Score, a, tbl, nameLink, more } from "@/components/ui";
 import { formatMonth, getExits } from "@/lib/exits";
 import { RADAR_WEIGHTS, type RadarFounder, getRadarFounders } from "@/lib/radar";
 
@@ -20,13 +20,13 @@ export default function RadarPage() {
 
       <FounderTable founders={founders.slice(0, SHOW_FIRST)} start={1} />
       <details className="mt-2">
-        <summary className="cursor-pointer text-stone-500 hover:text-stone-900">
+        <summary className={more}>
           Show all {founders.length}
         </summary>
         <FounderTable founders={founders.slice(SHOW_FIRST)} start={SHOW_FIRST + 1} />
       </details>
 
-      <p className="mt-8 text-xs leading-relaxed text-stone-500">
+      <p className="mt-8 text-xs leading-relaxed text-gray-500">
         Score out of 100: timing {RADAR_WEIGHTS.timing}, low-profile sale {RADAR_WEIGHTS.quiet}, left the buyer{" "}
         {RADAR_WEIGHTS.stay}, track record {RADAR_WEIGHTS.record}. Free dates are estimates. Small, hand-checked
         dataset.{" "}
@@ -53,23 +53,23 @@ function FounderTable({ founders, start }: { founders: RadarFounder[]; start: nu
       </thead>
       <tbody>
         {founders.map((f, i) => (
-          <tr key={`${f.exit.id}-${f.id}`} className="hover:bg-stone-50">
-            <td className={`${tbl.td} text-stone-400 tabular-nums`}>{start + i}</td>
+          <tr key={`${f.exit.id}-${f.id}`} className="hover:bg-blue-50/40">
+            <td className={`${tbl.td} text-gray-400 tabular-nums`}>{start + i}</td>
             <td className={tbl.td}>
-              <Link href={`/exits/${f.exit.id}/${f.id}`} className="font-medium hover:underline">
+              <Link href={`/exits/${f.exit.id}/${f.id}`} className={nameLink}>
                 {f.name}
               </Link>
-              <span className="block text-xs text-stone-500 sm:hidden">
+              <span className="block text-xs text-gray-500 sm:hidden">
                 {f.exit.company} → {f.exit.acquirer}
               </span>
             </td>
-            <td className={`${tbl.td} hidden text-stone-600 sm:table-cell`}>
+            <td className={`${tbl.td} hidden text-gray-600 sm:table-cell`}>
               {f.exit.company} → {f.exit.acquirer}, {formatMonth(f.exit.announced)}
             </td>
-            <td className={`${tbl.td} hidden text-stone-600 md:table-cell`}>
+            <td className={`${tbl.td} hidden text-gray-600 md:table-cell`}>
               <FreeRange window={f.window} />
             </td>
-            <td className={`${tbl.td} hidden text-stone-600 lg:table-cell`}>{f.action.label}</td>
+            <td className={`${tbl.td} hidden text-gray-600 lg:table-cell`}>{f.action.label}</td>
             <td className={`${tbl.td} text-right`}>
               <Score score={f.score} />
             </td>
